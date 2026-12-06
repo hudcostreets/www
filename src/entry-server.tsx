@@ -5,7 +5,7 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router'
-import { siteName, titleFor } from '../components/site'
+import { titleFor } from '../components/site'
 import { routes } from './routes'
 
 /** Every concrete path in the route table (not the `*` catch-all). */
@@ -14,7 +14,7 @@ export const paths: string[] = routes
   .map(r => r.path)
   .filter((p): p is string => !!p && p !== '*')
 
-export { siteName, titleFor }
+export { titleFor }
 
 export async function render(path: string): Promise<{ html: string, status: number }> {
   const handler = createStaticHandler(routes)

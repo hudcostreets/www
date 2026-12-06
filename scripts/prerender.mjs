@@ -10,14 +10,15 @@ import { pathToFileURL } from 'node:url'
 
 const client = 'dist/client'
 const origin = 'https://hudcostreets.org'
-const { paths, render, siteName, titleFor } = await import(pathToFileURL('dist/prerender/entry-server.js').href)
+const { paths, render, titleFor } = await import(pathToFileURL('dist/prerender/entry-server.js').href)
 const template = readFileSync(join(client, 'index.html'), 'utf8')
 const defaultDescription = template.match(/<meta name="description" content="([^"]*)"/)[1]
 
 /** Plain text of an HTML fragment, entities left encoded (so it can go straight into an attribute). */
 const textOf = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 
-function fill(path, body, title = titleFor(path)) {
+function fill(path, body) {
+  const title = titleFor(path)
   const lede = body.match(/<p class="lede[^"]*"[^>]*>([\s\S]*?)<\/p>/)
   const description = lede ? textOf(lede[1]) : defaultDescription
   const head = [
@@ -45,5 +46,5 @@ for (const path of paths) {
   write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, fill(path, html))
 }
 const { html } = await render('/404')
-write('404.html', fill('/404', html, `Page not found · ${siteName}`))
+write('404.html', fill('/404', html))
 console.log(`prerendered ${paths.length} pages + 404.html`)

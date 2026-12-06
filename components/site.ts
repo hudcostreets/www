@@ -74,8 +74,12 @@ const labels = new Map(
   [...nav.flatMap(g => g.pages), ...campaigns, ...visionZeroProjects, ...otherPages].map(p => [p.path, p.label]),
 )
 
-/** Browser-tab title for a path: "<page> · Hudson County Complete Streets", or just the site name for home. */
+/**
+ * Browser-tab title for a path: the site name for home, "<page> · Hudson County Complete Streets" for a page listed
+ * here, and "Page not found · …" for anything else.
+ */
 export function titleFor(path: string): string {
-  const label = labels.get(path.replace(/\/$/, '') || '/')
-  return label ? `${label} · ${siteName}` : siteName
+  const p = path.replace(/\/$/, '') || '/'
+  if (p === '/') return siteName
+  return `${labels.get(p) ?? 'Page not found'} · ${siteName}`
 }
