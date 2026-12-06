@@ -1,6 +1,7 @@
 /**
- * Worker entry. Today everything is static: requests go straight to the built assets (`dist/client`), with the SPA
- * fallback from `wrangler.jsonc`. Dynamic routes (per-page OG tags, forms) go here as they're added.
+ * Worker entry. Today everything is static: requests go straight to the built assets (`dist/client`): pages
+ * prerendered by `scripts/prerender.mjs`, and its `404.html` for unknown paths. Dynamic routes (forms, APIs) go here
+ * as they're added.
  */
 interface Env {
   ASSETS: Fetcher

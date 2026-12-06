@@ -11,14 +11,25 @@ import '@fontsource/ibm-plex-mono/500.css'
 import '../styles/global.scss'
 
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { createBrowserRouter, matchRoutes, type RouteObject, RouterProvider } from 'react-router'
 import { routes } from './routes'
 
-const router = createBrowserRouter(routes)
+/** Load the current page's code before the router starts, so hydration sees the same tree the prerender produced. */
+async function resolveLazy(matched: RouteObject[]) {
+  await Promise.all(matched.map(async route => {
+    if (typeof route.lazy !== 'function') return
+    Object.assign(route, await route.lazy(), { lazy: undefined })
+  }))
+}
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+await resolveLazy((matchRoutes(routes, window.location) ?? []).map(m => m.route))
+const app = (
   <StrictMode>
-    <RouterProvider router={router} />
-  </StrictMode>,
+    <RouterProvider router={createBrowserRouter(routes)} />
+  </StrictMode>
 )
+// Built pages arrive prerendered (`scripts/prerender.mjs`); the dev server's don't.
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

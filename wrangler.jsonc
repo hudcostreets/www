@@ -9,7 +9,7 @@
   "assets": {
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "404-page" // pages are prerendered (scripts/prerender.mjs), including 404.html
   },
   // No custom domains yet: hudcostreets.org stays on Squarespace until cutover.
   "routes": [],

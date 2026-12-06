@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
-import { donate, nav } from './site'
+import { donate, nav, type NavGroup } from './site'
 import css from './Header.module.scss'
+
+/** A menu is highlighted on its own page and on any page under one of its links (e.g. Vision Zero projects). */
+function inGroup(group: NavGroup, pathname: string) {
+  return [group.path, ...group.pages.map(p => p.path)].some(path => pathname === path || pathname.startsWith(`${path}/`))
+}
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -17,7 +22,7 @@ export default function Header() {
         <nav className={css.links} aria-label="Main">
           {nav.map(group => (
             <div key={group.label} className={css.group}>
-              <NavLink to={group.path} className={css.groupLink}>{group.label}</NavLink>
+              <Link to={group.path} className={`${css.groupLink} ${inGroup(group, pathname) ? css.active : ''}`}>{group.label}</Link>
               {group.pages.length > 0 && (
                 <div className={css.menu}>
                   {group.pages.map(page => (

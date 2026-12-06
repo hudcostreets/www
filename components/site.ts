@@ -59,3 +59,23 @@ export const nav: NavGroup[] = [
 ]
 
 export const donate: PageLink = { path: '/donate', label: 'Donate' }
+
+export const siteName = 'Hudson County Complete Streets'
+
+/** Pages reachable outside the header menus. */
+const otherPages: PageLink[] = [
+  donate,
+  { path: '/impact', label: 'Impact & Events' },
+  { path: '/data', label: 'Data' },
+  { path: '/sitemap', label: 'Sitemap' },
+]
+
+const labels = new Map(
+  [...nav.flatMap(g => g.pages), ...campaigns, ...visionZeroProjects, ...otherPages].map(p => [p.path, p.label]),
+)
+
+/** Browser-tab title for a path: "<page> · Hudson County Complete Streets", or just the site name for home. */
+export function titleFor(path: string): string {
+  const label = labels.get(path.replace(/\/$/, '') || '/')
+  return label ? `${label} · ${siteName}` : siteName
+}
