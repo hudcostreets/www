@@ -2,8 +2,17 @@ import { cloudflare } from '@cloudflare/vite-plugin'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-export default defineConfig({
-  plugins: [react(), cloudflare()],
+export default defineConfig(({ command }) => ({
+  plugins: [
+    react(),
+    cloudflare({
+      // Built sites serve prerendered pages and a real 404 (`wrangler.jsonc`). The dev server prerenders nothing, so it
+      // falls back to the app shell and lets the router render each page.
+      config: config => {
+        if (command === 'serve' && config.assets) config.assets.not_found_handling = 'single-page-application'
+      },
+    }),
+  ],
   build: {
     // One stylesheet for the whole site, linked from every prerendered page, so a page is styled before its code loads.
     cssCodeSplit: false,
@@ -18,4 +27,4 @@ export default defineConfig({
   preview: {
     port: 4455,
   },
-})
+}))
