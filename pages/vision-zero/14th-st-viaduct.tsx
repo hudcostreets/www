@@ -1,8 +1,9 @@
+import Callout from '../../components/Callout'
 import PageHeader from '../../components/PageHeader'
 import { Grade, Step, Steps } from '../../components/Steps'
 import css from './14th-st-viaduct.module.scss'
 import { visionZeroCrumbs } from './crumbs'
-import { Callout, ExternalButton, StatRow } from './parts'
+import { ExternalButton, StatRow } from './parts'
 
 const PETITION = 'https://hudcostreets.org/viaduct/action'
 

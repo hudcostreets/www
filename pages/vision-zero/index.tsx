@@ -1,7 +1,7 @@
-import { type ReactNode, useId, useState } from 'react'
 import { Link } from 'react-router'
+import Callout from '../../components/Callout'
+import FaqList, { type Faq } from '../../components/FaqList'
 import css from './index.module.scss'
-import { Callout } from './parts'
 
 const PETITION = 'https://actionnetwork.org/petitions/6f18fd3b95a36a70908f3adcfbbd2c91a6a3c31a'
 
@@ -118,7 +118,7 @@ const codeOfConduct = [
   'At night, we will do our best to be visible, using lights and/or reflectors.',
 ]
 
-const faqs: { q: string, a: ReactNode }[] = [
+const faqs: Faq[] = [
   {
     q: 'Why do cyclists ride in the middle of the lane?',
     a: <>
@@ -201,35 +201,6 @@ const resources = [
   { label: 'Driving Towards Zero Deaths NJ', href: 'https://www.saferoadsforallnj.com/' },
   { label: 'Road to Zero', href: 'https://www.nsc.org/road/resources/road-to-zero/road-to-zero-home' },
 ]
-
-/** Questions that open one at a time. */
-function Faq() {
-  const [open, setOpen] = useState(-1)
-  const id = useId()
-  return (
-    <div className={css.faq}>
-      {faqs.map((f, i) => {
-        const isOpen = open === i
-        return (
-          <div key={f.q} className={css.faqItem}>
-            <h3>
-              <button
-                className={css.faqQ}
-                aria-expanded={isOpen}
-                aria-controls={`${id}-${i}`}
-                onClick={() => setOpen(isOpen ? -1 : i)}
-              >
-                <span>{f.q}</span>
-                <span className={css.faqSign} aria-hidden>{isOpen ? '−' : '+'}</span>
-              </button>
-            </h3>
-            {isOpen && <div id={`${id}-${i}`} className={css.faqA}>{f.a}</div>}
-          </div>
-        )
-      })}
-    </div>
-  )
-}
 
 export default function VisionZero() {
   return (
@@ -320,7 +291,7 @@ export default function VisionZero() {
       <section className={`container section ${css.faqResources}`}>
         <div className={css.column}>
           <h2 className="display display-44 green">Frequently asked questions</h2>
-          <Faq />
+          <FaqList items={faqs} />
         </div>
         <div className={css.column}>
           <h2 className="display display-44 green">Resources</h2>
