@@ -1,0 +1,167 @@
+$narrow: 1000px;
+
+.header {
+  position: relative;
+  z-index: 10;
+  background: var(--green);
+  color: #ffffff;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: 24px var(--gutter);
+  @media (max-width: $narrow) {
+    gap: 10px;
+    padding-block: 14px;
+  }
+}
+
+.logo {
+  flex: none;
+  line-height: 0;
+  img {
+    width: 64px;
+    height: 64px;
+    @media (max-width: $narrow) {
+      width: 48px;
+      height: 48px;
+    }
+  }
+}
+
+.links {
+  display: flex;
+  gap: 32px;
+  margin-left: auto;
+  font-size: 17px;
+  font-weight: 600;
+  @media (max-width: $narrow) {
+    display: none;
+  }
+}
+
+.group {
+  position: relative;
+  &:hover .menu,
+  &:focus-within .menu {
+    display: flex;
+  }
+}
+
+.groupLink {
+  display: block;
+  padding-block: 8px;
+  color: #ffffff;
+  &:hover {
+    color: #ffffff;
+  }
+  &:global(.active) {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -16px;
+  min-width: 200px;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(20, 33, 26, 0.18);
+}
+
+.menuLink {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  &:hover {
+    background: var(--tint);
+    color: var(--green);
+    text-decoration: none;
+  }
+  &:global(.active) {
+    color: var(--green);
+  }
+}
+
+.donate {
+  flex: none;
+  padding: 10px 22px;
+  @media (max-width: $narrow) {
+    margin-left: auto;
+    padding: 8px 16px;
+    font-size: 15px;
+  }
+}
+
+.burger {
+  display: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  span {
+    width: 22px;
+    height: 2px;
+    background: #ffffff;
+  }
+  @media (max-width: $narrow) {
+    display: flex;
+  }
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 24px;
+  padding: 8px var(--gutter) 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  @media (min-width: $narrow + 1) {
+    display: none;
+  }
+}
+
+.panelGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.panelHead {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  &:hover {
+    color: #ffffff;
+  }
+}
+
+.panelLink {
+  font-size: 17px;
+  color: var(--mint);
+  &:hover {
+    color: #ffffff;
+  }
+}

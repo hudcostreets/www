@@ -1,0 +1,180 @@
+@use 'sass:list';
+
+// Design tokens, from the HCCS site redesign. Sizes that shrink on small screens use `clamp()`, with the design's
+// desktop value (at 1280px wide) as the maximum.
+:root {
+  --green: #00783e;
+  --green-dark: #005f31;
+  --link: #0d7a3e;
+  --link-hover: #095a2d;
+  --ink: #14211a;
+  --muted: #3a463f;
+  --muted-2: #5b6b61;
+  --faint: #7a857e;
+  --tint: #eef5f0;
+  --border: #e3e8e4;
+  --mint: #c6e8d3;
+
+  --display: 'Barlow Condensed', sans-serif;
+  --body: Barlow, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  --page-width: 1280px;
+  --gutter: clamp(20px, 7.5vw, 96px);
+  --section-gap: clamp(80px, 12.5vw, 160px);
+  --radius: 20px;
+  --radius-lg: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  &:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+  }
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+// Page column: the design's 1280px canvas with its 96px side margins.
+.container {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+// Condensed display type, used for every heading.
+.display {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+$display-sizes: (
+  'xxl': (72px, 11.7vw, 150px),
+  'xl': (52px, 6.9vw, 88px),
+  'lg': (40px, 5vw, 64px),
+  'md': (36px, 4.4vw, 56px),
+  'sm': (32px, 3.4vw, 44px),
+  'xs': (28px, 2.9vw, 36px),
+);
+
+@each $name, $size in $display-sizes {
+  .display-#{$name} {
+    font-size: clamp(list.nth($size, 1), list.nth($size, 2), list.nth($size, 3));
+  }
+}
+
+.green {
+  color: var(--green);
+}
+
+// Small uppercase label above a heading ("2026 · Highways", "Project route").
+.eyebrow {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.lede {
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 820px;
+  text-wrap: pretty;
+}
+
+.prose {
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 720px;
+  text-wrap: pretty;
+}
+
+// "Read the story →" style links.
+.arrow-link {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+// Rounded buttons. `.pill` is solid green; `.pill.light` is white on green backgrounds; `.pill.outline` is a ghost.
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px; // + 2px border = the design's 13px 26px
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  &:hover {
+    background: var(--green-dark);
+    color: #ffffff;
+    text-decoration: none;
+  }
+  &.light {
+    background: #ffffff;
+    color: var(--green);
+    &:hover {
+      background: var(--tint);
+    }
+  }
+  &.outline {
+    background: transparent;
+    border-color: currentColor;
+    color: inherit;
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

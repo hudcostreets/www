@@ -1,0 +1,47 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(32px, 4.4vw, 56px);
+  border-radius: var(--radius-lg);
+  background: var(--green);
+  color: #ffffff;
+}
+
+.blurb {
+  font-size: 18px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+  &::placeholder {
+    color: var(--faint);
+  }
+}
+
+.button {
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  &:hover {
+    background: #000000;
+  }
+}

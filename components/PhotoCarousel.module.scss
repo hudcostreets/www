@@ -1,0 +1,84 @@
+// Card width and gap; the strip starts half a card in from the page column's edge, so partial cards show at both
+// sides (as in the design). The strip itself runs the full window width.
+.viewport {
+  --w: min(402px, 78vw);
+  --edge: max(0px, (100vw - var(--page-width)) / 2);
+  --g: clamp(14px, 1.9vw, 24px);
+  --h: calc(var(--w) * 420 / 402);
+  position: relative;
+  overflow: clip; // not `hidden`: focus / scroll-into-view could scroll a hidden box sideways
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.track {
+  display: flex;
+  gap: var(--g);
+  transform: translateX(calc(var(--edge) + var(--w) / 2 + var(--g) - var(--slide) * (var(--w) + var(--g))));
+}
+
+.animate {
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.slide {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: var(--w);
+}
+
+.frame {
+  height: var(--h);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #e7ebe4;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.caption {
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.arrow {
+  position: absolute;
+  top: calc(var(--h) / 2);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  &:hover {
+    background: var(--green-dark);
+  }
+  @media (max-width: 640px) {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.prev {
+  left: calc(var(--edge) + clamp(36px, 5.6vw, 72px));
+  transform: translate(-50%, -50%);
+}
+
+.next {
+  right: calc(var(--edge) + clamp(36px, 5.6vw, 72px));
+  transform: translate(50%, -50%);
+}

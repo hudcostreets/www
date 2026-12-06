@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker `hccs-www`: production, built by Workers Builds from the public `hudcostreets/www` (`main` only).
+  "name": "hccs-www",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  // The Cloudflare Vite plugin fills in the assets directory (`dist/client`). Pick an environment at build time
+  // (`CLOUDFLARE_ENV=preview pnpm build`), not with `wrangler --env`.
+  "assets": {
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  },
+  // No custom domains yet: hudcostreets.org stays on Squarespace until cutover.
+  "routes": [],
+  "observability": { "enabled": true },
+  "preview_urls": true,
+  "env": {
+    // Worker `hccs-www-preview`: Workers Builds from the private `hudcostreets/www-dev`, every branch. `routes` is
+    // inherited, so it must stay empty here or a preview deploy would claim production's custom domains.
+    "preview": {
+      "routes": []
+    }
+  }
+}
