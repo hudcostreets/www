@@ -11,3 +11,16 @@
 /viaduct/* /vision-zero/14th-st-viaduct 301
 /jfkblvdeastredesign /vision-zero/boulevard-east 301
 /fix-139 /vision-zero/route-139 301
+
+# Files Squarespace hosted under `/s/` → their copies in `public/docs/`.
+/s/Hudson-County-Board-of-Commisioners-PATH-Letter-of-Support.pdf /docs/abp/los-commissioners.pdf 301
+/s/Councilman-Gilmore-051225-Letter-Requesting-PATH-Service-Improvements.pdf /docs/abp/los-gilmore.pdf 301
+/s/CE-Letter-to-PANYNJ-Increasing-PATH-Service.pdf /docs/abp/los-guy.pdf 301
+/s/Hudson-Chamber-PATH-Service-Letter-250206.pdf /docs/abp/los-hudson-chamber.pdf 301
+/s/Letter-to-PANYNJ-Asking-for-PATH-Service-Improvements-EJabbour.pdf /docs/abp/los-jabbour.pdf 301
+/s/Rep-LaMonica-McIver-PATH-Letter-of-Support.pdf /docs/abp/los-mciver.pdf 301
+/s/Sen-Angela-McKnight-Letter-of-support-for-a-Better-Path-system.pdf /docs/abp/los-mcknight.pdf 301
+/s/PATH-LETTER-SEN-MUKHERJI.pdf /docs/abp/los-mukherji.pdf 301
+/s/Rep-Nadler-Final-Port-Authority-PATH-Letter-202506.pdf /docs/abp/los-nadler.pdf 301
+/s/Councilman-James-Solomon-Letter-to-PATH-requesting-more-Service.pdf /docs/abp/los-solomon.pdf 301
+/s/CPJW-Support-Letter-For-PATH-Service.pdf /docs/abp/los-watterman.pdf 301
