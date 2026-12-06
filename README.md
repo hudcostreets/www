@@ -48,7 +48,6 @@ Content still to fill in:
 
 Before cutover, links into the current Squarespace site need homes:
 - Pages with no counterpart here: Press room (`/media`), Financials, Careers, Privacy, Library, the 2026 transit forum and State of the Streets event pages, the PATH press release, and the `/panynj/action`, `/panynj/volunteer` and `/viaduct/action` forms. (`public/_redirects` currently sends `/panynj/*` and `/viaduct/*` to the new campaign pages.)
-- A Better PATH's 11 letters of support are Squarespace-hosted PDFs (`/s/*.pdf`); they should move to `public/docs/abp/` like Better Light Rail's.
 
 [hccs]: https://hudcostreets.org
 [www-dev]: https://github.com/hudcostreets/www-dev
