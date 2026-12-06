@@ -1,0 +1,27 @@
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.frame {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  line-height: 0;
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.large {
+  border-radius: var(--radius-lg);
+}
+
+.caption {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted-2);
+}

@@ -1,0 +1,29 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  padding-top: clamp(32px, 4.4vw, 56px);
+  :global(.lede) {
+    margin: 0;
+  }
+}
+
+.crumbs {
+  font-size: 15px;
+  color: var(--muted-2);
+  a {
+    color: var(--green);
+  }
+}
+
+.here {
+  color: var(--ink);
+}
+
+.rule {
+  align-self: stretch;
+  margin: 12px 0 0;
+  border: 0;
+  border-top: 2px solid var(--ink);
+}

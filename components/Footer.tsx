@@ -49,7 +49,7 @@ export default function Footer() {
     <footer className={css.footer}>
       <div className={css.grid}>
         <div className={css.cta}>
-          <div className="display display-sm">Help create a safe and sustainable future.</div>
+          <div className="display display-44">Help create a safe and sustainable future.</div>
           <div className={css.buttons}>
             <Link to="/donate" className="pill light">Donate</Link>
             <Link to="/membership" className="pill outline">Become a member</Link>

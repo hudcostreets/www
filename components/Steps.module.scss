@@ -1,0 +1,82 @@
+.steps {
+  border-top: 2px solid var(--ink);
+}
+
+// Number and title in a left column; body on the right.
+.row {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 48px;
+  row-gap: 8px;
+  padding: 48px 0;
+  border-bottom: 2px solid var(--border);
+  &:last-child {
+    border-bottom: 0;
+  }
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    padding: 36px 0;
+  }
+}
+
+.num {
+  grid-column: 1;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--green);
+}
+
+.title {
+  grid-column: 1;
+  align-self: start;
+  font-size: clamp(32px, 3.1vw, 40px);
+}
+
+.body {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  @media (max-width: 800px) {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 12px;
+  }
+}
+
+.grade {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  @media (max-width: 520px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+.letter {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 132px;
+  height: 132px;
+  border: 4px solid var(--green);
+  border-radius: var(--radius-lg);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 88px;
+  line-height: 1;
+  color: var(--green);
+}
+
+.gradeText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

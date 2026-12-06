@@ -119,7 +119,7 @@ export default function Home() {
           </div>
           <div className={css.questions}>
             <div className={css.question}>
-              <h2 className="display display-sm">What is a complete street?</h2>
+              <h2 className="display display-44">What is a complete street?</h2>
               <p className={css.answer}>
                 Complete streets refer to well-designed roadways and greenways that allow people to safely &amp; easily walk, cycle, use transit, or drive.
                 <br /><br />
@@ -127,7 +127,7 @@ export default function Home() {
               </p>
             </div>
             <div className={css.question}>
-              <h2 className="display display-sm">Why are complete streets so important?</h2>
+              <h2 className="display display-44">Why are complete streets so important?</h2>
               <p className={css.answer}>
                 Because when people can safely get to an area, and that area isn't solely car storage, it becomes somewhere they want to spend time.
                 <br /><br />
@@ -136,7 +136,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <h2 className={`display display-md ${css.transitHead}`}>But complete streets can only exist when there's effective transit.</h2>
+        <h2 className={`display display-56 ${css.transitHead}`}>But complete streets can only exist when there's effective transit.</h2>
         <div className={css.campaigns}>
           {campaignCards.map(c => (
             <Link key={c.path} to={c.path} className={css.campaign}>
@@ -149,7 +149,7 @@ export default function Home() {
 
       <section className={`container ${css.section}`}>
         <div className={css.headRow}>
-          <h2 className="display display-lg green">See the impact we're making</h2>
+          <h2 className="display display-64 green">See the impact we're making</h2>
           <Link to="/impact" className="arrow-link">See our impact →</Link>
         </div>
         <div className={css.impact}>
@@ -165,12 +165,12 @@ export default function Home() {
       </section>
 
       <section className={`container ${css.section}`}>
-        <h2 className="display display-lg green">A rising tide lifts all ships,<br />so does better transportation</h2>
+        <h2 className="display display-64 green">A rising tide lifts all ships,<br />so does better transportation</h2>
         <Accordion items={benefits} />
       </section>
 
       <section className={css.section}>
-        <h2 className="container display display-lg green">From Hudson to DC &amp; everywhere in between, we're there</h2>
+        <h2 className="container display display-64 green">From Hudson to DC &amp; everywhere in between, we're there</h2>
         <PhotoCarousel photos={photos} />
       </section>
 
@@ -178,7 +178,7 @@ export default function Home() {
         <div className={css.pair}>
           <Link to="/calendar" className={css.event}>
             <div className="eyebrow">Next up · {nextEvent.date}</div>
-            <div className="display display-sm">{nextEvent.title}</div>
+            <div className="display display-44">{nextEvent.title}</div>
             <div className={css.eventWhere}>{nextEvent.where}</div>
           </Link>
           <SignupBox />

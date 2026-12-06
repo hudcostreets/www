@@ -34,7 +34,7 @@ export default function Accordion({ items, initialOpen = 0 }: { items: Accordion
                   </svg>
                 </span>
               )}
-              <span className={`display display-xs ${css.title}`}>{item.title}</span>
+              <span className={`display display-36 ${css.title}`}>{item.title}</span>
               <span className={css.sign} aria-hidden>{isOpen ? '−' : '+'}</span>
             </button>
             {isOpen && (
