@@ -24,22 +24,31 @@ pnpm build      # → dist/: client assets with every page prerendered (scripts/
 | Path | What |
 |---|---|
 | `pages/` | One file per page (plus a `.module.scss` where it has its own styles) |
-| `components/` | Shared pieces: header, footer, accordion, carousel, signup box; `site.ts` lists every page and the menus |
+| `components/` | Shared pieces (header, footer, page header, steps, stats, callouts, FAQ lists, card grids, sliders, …); `site.ts` lists every page and the menus |
 | `styles/global.scss` | Colors, fonts, type scale, buttons |
 | `public/images/`, `public/docs/` | Photos, logos, PDFs |
+| `public/maps/` | Standalone d3 maps, shown in iframes |
 | `public/_redirects` | Old hudcostreets.org URLs → new pages |
-| `src/` | App entry and the route table |
+| `src/` | App entry, route table, and the build-time renderer |
+| `scripts/prerender.mjs` | Writes each page's HTML into the build |
 | `worker/` | Worker entry (static assets today) |
 
 ## Status
 
-Ported: home. The other 28 pages from the design are next.
+All 29 pages in the design are ported, each prerendered with its own title and description. Not deployed yet; `hudcostreets.org` stays on Squarespace until cutover.
 
-Known gaps:
-- The design leaves some text as lorem ipsum on 7 Vision Zero project pages (Bike Network, Braddock Park, Paterson Plank Road, JFK Blvd ×2, Route 139, Willow Avenue); those pages keep it until HCCS fills them in.
+Content still to fill in:
+- Lorem ipsum from the design on 7 Vision Zero project pages: Bike Network, Braddock Park, Paterson Plank Road, both JFK Blvd pages, Route 139, Willow Avenue.
+- Better Light Rail's Bayfront card stops mid-sentence ("…making it possible for this mixed"), as in the design.
+- Better Buses has no petition yet; the design's form was a placeholder. Once there's an Action Network letter, it's `<CampaignCallout wide …><ActionNetworkLetter slug=… /></CampaignCallout>`.
 - The home page's "Next up" event (Festa Italiana, Nov 1) is fixed text from the design.
-- Footer links to Press room, Financials, Careers and Privacy go to the current site; those pages aren't in the redesign.
-- Not deployed yet; `hudcostreets.org` stays on Squarespace until cutover.
+- Typos kept from the design: "Passiac", "safetly", "Vorhees", "was mean to", "in our efforts to improving safety", "3 resolution of support".
+- Left out, as the design marks them as placeholders: older newsletter issues, a donation-form embed, sponsor logos and tiers, screenshots on the Data page.
+- Contact, Leadership, Our Story, Sitemap and Vision have no lede, so they use the site-wide description.
+
+Before cutover, links into the current Squarespace site need homes:
+- Pages with no counterpart here: Press room (`/media`), Financials, Careers, Privacy, Library, the 2026 transit forum and State of the Streets event pages, the PATH press release, and the `/panynj/action`, `/panynj/volunteer` and `/viaduct/action` forms. (`public/_redirects` currently sends `/panynj/*` and `/viaduct/*` to the new campaign pages.)
+- A Better PATH's 11 letters of support are Squarespace-hosted PDFs (`/s/*.pdf`); they should move to `public/docs/abp/` like Better Light Rail's.
 
 [hccs]: https://hudcostreets.org
 [www-dev]: https://github.com/hudcostreets/www-dev
