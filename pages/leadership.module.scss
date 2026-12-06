@@ -1,0 +1,52 @@
+.team {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  @media (max-width: 1000px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 700px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.photo {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  line-height: 0;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// No photo yet: a faintly striped square (as in the design).
+.noPhoto {
+  background: repeating-linear-gradient(135deg, #e7ebe4 0 8px, #dde3da 8px 16px);
+}
+
+.name {
+  font-size: clamp(22px, 2vw, 26px);
+  line-height: 1;
+}
+
+.role {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.email {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,126 @@
+.stories {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: center;
+  padding: clamp(28px, 3.1vw, 40px) clamp(24px, 3.75vw, 48px);
+  border-radius: var(--radius-lg);
+  background: var(--tint);
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+}
+
+.storyBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.storyTitle {
+  font-size: clamp(28px, 2.65vw, 34px);
+  line-height: 1;
+}
+
+.storyText {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.storyLink {
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--green);
+}
+
+.jump {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+// The design sets this section a little closer to the one above it.
+.brand:global(.section) {
+  padding-top: clamp(56px, 6.25vw, 80px);
+  gap: 32px;
+  scroll-margin-top: 24px;
+}
+
+.assets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 700px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.asset {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  @media (max-width: 700px) {
+    padding: 14px;
+  }
+}
+
+.assetImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f5f7f5;
+  @media (max-width: 700px) {
+    height: 120px;
+    padding: 12px;
+  }
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.assetLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.assetName {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.assetKind {
+  font-size: 14px;
+  color: var(--muted-2);
+}
+
+.download {
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green);
+}

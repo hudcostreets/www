@@ -1,0 +1,53 @@
+.story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6em;
+  max-width: 760px;
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.photos {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  @media (max-width: 800px) {
+    gap: 24px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    max-width: 369px;
+    aspect-ratio: 369 / 273;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    @media (max-width: 800px) {
+      max-width: none;
+    }
+  }
+}
+
+.donors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+  color: var(--ink);
+  @media (max-width: 800px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -93,12 +93,13 @@ button {
   line-height: 0.95;
   text-transform: uppercase;
   text-wrap: balance;
+  overflow-wrap: break-word; // a long word on a phone wraps rather than widening the page
 }
 
 // Keyed by the design's desktop size in px: `.display-64` is 64px at full width and shrinks to its minimum on phones.
 $display-sizes: (
   150: (72px, 11.7vw, 150px),
-  88: (52px, 6.9vw, 88px),
+  88: (40px, 6.9vw, 88px),
   64: (40px, 5vw, 64px),
   56: (36px, 4.4vw, 56px),
   48: (34px, 3.75vw, 48px),
