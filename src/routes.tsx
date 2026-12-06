@@ -15,6 +15,9 @@ export const routes: RouteObject[] = [
     element: <Layout />,
     children: [
       { path: '/', element: <Home /> },
+      page('/better-light-rail', () => import('../pages/better-light-rail')),
+      page('/a-better-path', () => import('../pages/a-better-path')),
+      page('/better-buses', () => import('../pages/better-buses')),
       page('/vision-zero', () => import('../pages/vision-zero/index')),
       page('/vision-zero/14th-st-viaduct', () => import('../pages/vision-zero/14th-st-viaduct')),
       page('/vision-zero/paterson-plank-road', () => import('../pages/vision-zero/paterson-plank-road')),

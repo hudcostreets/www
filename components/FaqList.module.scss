@@ -1,0 +1,32 @@
+.head {
+  gap: 24px;
+  padding-block: clamp(20px, 2.2vw, 28px);
+}
+
+.q {
+  display: block;
+  font-size: clamp(19px, 1.72vw, 22px);
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6em;
+  padding: 0 clamp(0px, 5vw, 64px) 32px 0;
+  font-size: clamp(17px, 1.4vw, 18px);
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding-left: 22px;
+    line-height: 1.5;
+  }
+}

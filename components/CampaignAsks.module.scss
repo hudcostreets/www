@@ -1,0 +1,176 @@
+$narrow: 900px;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4.4vw, 56px);
+  padding-top: var(--section-gap);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sub {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.sub .label {
+  color: var(--ink);
+}
+
+.introText {
+  font-size: clamp(18px, 1.56vw, 20px);
+  line-height: 1.55;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  @media (max-width: $narrow) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(28px, 3.1vw, 40px) clamp(24px, 2.8vw, 36px);
+  border-radius: var(--radius);
+  background: var(--tint);
+  transition: background-color 150ms;
+  &:hover {
+    background: #e1eee5;
+  }
+}
+
+.open {
+  box-shadow: inset 0 0 0 3px var(--green);
+}
+
+.num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #ffffff;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 28px;
+}
+
+.card .title {
+  color: var(--ink);
+}
+
+.text {
+  font-size: clamp(17px, 1.4vw, 18px);
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+// The whole card toggles its panel: the button's `::after` covers the card.
+.toggle {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--green);
+  cursor: pointer;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  &:focus-visible {
+    outline: none;
+    &::after {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+    }
+  }
+}
+
+// Desktop: panels sit in a full-width row after all the cards. Stacked: each follows its own card.
+.panel {
+  position: relative;
+  grid-column: 1 / -1;
+  order: 1;
+  margin-top: clamp(0px, 2.2vw, 28px);
+  padding: clamp(12px, 1.9vw, 24px);
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #ffffff;
+  @media (max-width: $narrow) {
+    order: 0;
+    margin-top: 0;
+  }
+}
+
+.bleed {
+  padding: 0;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  &:hover {
+    background: var(--green-dark);
+  }
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  img {
+    display: block;
+    height: auto;
+    border-radius: 12px;
+  }
+  figcaption {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--muted-2);
+    text-align: center;
+  }
+}
+
+.bleed .figure img {
+  border-radius: 0;
+}

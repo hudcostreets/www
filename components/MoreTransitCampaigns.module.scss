@@ -1,0 +1,50 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.1vw, 40px);
+  padding-top: var(--section-gap);
+}
+
+.section .heading {
+  color: var(--ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 28px);
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  &:hover {
+    text-decoration: none;
+    .logo {
+      border-color: var(--green);
+    }
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(150px, 17.2vw, 220px);
+  padding: 8px 20px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: #ffffff;
+  transition: border-color 150ms;
+  img {
+    display: block;
+    height: clamp(72px, 7.8vw, 100px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+}

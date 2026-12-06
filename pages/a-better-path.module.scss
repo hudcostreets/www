@@ -1,0 +1,118 @@
+$narrow: 900px;
+
+// Sections the design spaces 160px apart (vs. 120px).
+.far {
+  padding-top: var(--section-gap);
+}
+
+.near {
+  padding-top: var(--section-gap-sm);
+}
+
+// Outranks `.display`'s line-height.
+h2.tight {
+  line-height: 0.92;
+}
+
+.photo {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  line-height: 0;
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.riderFrame {
+  height: clamp(320px, 50vw, 640px);
+}
+
+// Speakers
+.speakers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  @media (max-width: $narrow) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.speakersText {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.speakerFrame {
+  aspect-ratio: 1200 / 1025;
+  --slide-radius: var(--radius-lg);
+  background: var(--tint);
+}
+
+// Supporters
+.supporters {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.75vw, 48px);
+}
+
+.supportersHead {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4.4vw, 56px);
+  align-items: end;
+  @media (max-width: $narrow) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.supportersText {
+  font-size: clamp(18px, 1.56vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+  border-top: 2px solid var(--ink);
+  @media (max-width: $narrow) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  &:hover {
+    text-decoration: none;
+    .name {
+      color: var(--green);
+    }
+  }
+}
+
+.name {
+  font-size: clamp(17px, 1.4vw, 18px);
+  font-weight: 700;
+}
+
+.role {
+  font-size: 15px;
+  color: var(--muted-2);
+  text-align: right;
+}

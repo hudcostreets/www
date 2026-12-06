@@ -1,0 +1,94 @@
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.viewport {
+  overflow: clip;
+}
+
+.strip {
+  display: flex;
+  transition: transform 500ms ease;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.slide {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+// Size the frame with `frameClassName`; round it differently by setting `--slide-radius` there.
+.frame {
+  overflow: hidden;
+  border-radius: var(--slide-radius, 16px);
+  line-height: 0;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.contain {
+  object-fit: contain;
+}
+
+.caption {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted-2);
+}
+
+.centered .caption {
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.center {
+  justify-content: center;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--green);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+  &:hover {
+    background: var(--green);
+    color: #ffffff;
+  }
+}
+
+.count {
+  min-width: 56px;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--muted-2);
+  text-align: center;
+}

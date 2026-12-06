@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>15th Street Station – Walkshed Map</title>
+<script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#ffffff;overflow:hidden}
+.sheet{width:1100px;height:856px;box-sizing:border-box;padding:30px 18px;background:#ffffff;font-family:'Century Gothic','Questrial',sans-serif}
+.card{width:100%;height:100%;background:#e6ecea;position:relative}
+h1{margin:0;position:absolute;left:14px;top:24px;font-weight:700;font-size:30px;color:#000;-webkit-text-stroke:0.7px #000;letter-spacing:0.01em}
+svg{position:absolute;left:3px;top:111px;display:block}
+.attr{position:absolute;right:8px;bottom:8px;font-size:9px;color:#6b6b6b}
+</style>
+</head>
+<body>
+<div class="sheet"><div class="card">
+  <h1>15TH STREET STATION</h1>
+  <svg id="map" width="1058" height="582"></svg>
+  <div class="attr">Map data © OpenStreetMap contributors</div>
+</div></div>
+<script>
+// Fit the 1100px sheet to the width it's shown at (the Better Light Rail page frames it at its column width).
+const fit=()=>{document.body.style.zoom=Math.min(1,innerWidth/1100)};addEventListener('resize',fit);fit();
+</script>
+<script>
+(async function(){
+const W=1058,H=582, ST=[-74.0344982319897,40.75584331610486];
+// Same scale as "The Missing Link": 10-min (800 m) radius ≈ 24.3% of map width
+const mpp=1.68*2184/1100; // measured from original: Washington St→Monroe St = 796 m = 472 px on 2184-px sheet
+const R=6378137, lat=ST[1]*Math.PI/180;
+const proj=d3.geoMercator().scale(R*Math.cos(lat)/mpp).center(ST).translate([W*0.44,H*0.52]);
+const path=d3.geoPath(proj);
+const [roads,areas]=await Promise.all([fetch('data/map-15th-osm-roads.json').then(r=>r.json()),fetch('data/map-15th-osm-areas.json').then(r=>r.json())]);
+const svg=d3.select('#map');
+const defs=svg.append('defs');
+defs.append('clipPath').attr('id','clip').append('rect').attr('width',W).attr('height',H);
+const g=svg.append('g').attr('clip-path','url(#clip)');
+g.append('rect').attr('width',W).attr('height',H).attr('fill','#f1f1f1');
+const line=c=>({type:'LineString',coordinates:c});
+
+// Water: coastline ways (OSM: water on the right), closed toward the east edge
+const coast=areas.filter(a=>a.t&&a.t.n==='coastline').map(a=>a.g);
+if(coast.length){
+  // chain segments
+  let segs=coast.map(s=>s.slice());let chain=segs.shift();
+  while(segs.length){let found=false;for(let i=0;i<segs.length;i++){const s=segs[i];
+    if(Math.hypot(s[0][0]-chain[chain.length-1][0],s[0][1]-chain[chain.length-1][1])<1e-6){chain=chain.concat(s.slice(1));segs.splice(i,1);found=true;break;}
+    if(Math.hypot(s[s.length-1][0]-chain[0][0],s[s.length-1][1]-chain[0][1])<1e-6){chain=s.slice(0,-1).concat(chain);segs.splice(i,1);found=true;break;}}
+    if(!found){chain=chain.concat(segs.shift());}}
+  const px=chain.map(p=>proj(p));
+  if(px[0][1]<px[px.length-1][1]) px.reverse(); // ensure south -> north
+  const poly=[[px[0][0],H+400],...px,[px[px.length-1][0],-400],[W+400,-400],[W+400,H+400]];
+  g.append('path').attr('d','M'+poly.map(p=>p.join(',')).join('L')+'Z').attr('fill','#d9d9d9');
+}
+// Parks
+g.append('g').selectAll('path').data(areas.filter(a=>a.t&&a.t.l==='park'&&a.g.length>3&&a.g[0][0]===a.g[a.g.length-1][0]&&a.g[0][1]===a.g[a.g.length-1][1]).map(a=>{let ring=a.g.slice();const f={type:'Polygon',coordinates:[ring]};if(d3.geoArea(f)>2*Math.PI)f.coordinates=[ring.reverse()];return f;})).join('path')
+  .attr('d',f=>path(f)).attr('fill','#a6dc8f');
+
+// Rail (non-light-rail) — thin gray tracks
+g.append('g').selectAll('path').data(roads.filter(r=>r.t.r==='rail')).join('path')
+  .attr('d',r=>path(line(r.g))).attr('fill','none').attr('stroke','#cfcfcf').attr('stroke-width',0.8);
+
+// Roads
+const rank={motorway:6,trunk:6,motorway_link:3,trunk_link:3,primary:5,primary_link:3,secondary:4.5,secondary_link:3,tertiary:4,tertiary_link:3,residential:3.2,unclassified:3,living_street:2.5};
+const rd=roads.filter(r=>r.t.h&&rank[r.t.h]);
+const big=h=>/motorway|trunk/.test(h);
+g.append('g').selectAll('path').data(rd).join('path').attr('d',r=>path(line(r.g))).attr('fill','none')
+  .attr('stroke',r=>big(r.t.h)?'#bdbdbd':'#dcdcdc').attr('stroke-width',r=>rank[r.t.h]+1.6).attr('stroke-linecap','round');
+g.append('g').selectAll('path').data(rd).join('path').attr('d',r=>path(line(r.g))).attr('fill','none')
+  .attr('stroke',r=>big(r.t.h)?'#d4d4d4':'#ffffff').attr('stroke-width',r=>rank[r.t.h]).attr('stroke-linecap','round');
+
+// Street labels (longest piece of each named street)
+const best={};
+rd.forEach(r=>{if(!r.t.n||big(r.t.h))return;const pts=r.g.map(p=>proj(p));let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  if(L>90&&(!best[r.t.n]||best[r.t.n].L<L))best[r.t.n]={L,pts};});
+Object.entries(best).forEach(([n,{pts}],i)=>{let p=pts.slice();if(p[p.length-1][0]<p[0][0])p.reverse();
+  const id='s'+i;defs.append('path').attr('id',id).attr('d','M'+p.map(q=>q.join(',')).join('L'));
+  g.append('text').attr('font-size',8.5).attr('fill','#8c8c8c').attr('dy',3).append('textPath').attr('href','#'+id).attr('startOffset','50%').attr('text-anchor','middle').text(n);});
+
+// Hudson-Bergen Light Rail (two-route ribbon like the original)
+const hblr=roads.filter(r=>r.t.r==='light_rail');
+const lr=g.append('g');
+lr.selectAll('path.o').data(hblr).join('path').attr('d',r=>path(line(r.g))).attr('fill','none').attr('stroke','#f2a93b').attr('stroke-width',4.2).attr('stroke-linejoin','round').attr('stroke-linecap','round').attr('stroke-dasharray',r=>r.t.tu?'7 5':null);
+lr.selectAll('path.gr').data(hblr).join('path').attr('d',r=>path(line(r.g))).attr('fill','none').attr('stroke','#3fa34d').attr('stroke-width',4.2).attr('stroke-linejoin','round').attr('stroke-linecap','round').attr('transform','translate(-3,-1.5)').attr('stroke-dasharray',r=>r.t.tu?'7 5':null);
+
+// Palisades cliff (traced from user markup, screen px -> svg px)
+const S=0.907, K=(800/(0.243*W))/mpp, CX=W*0.44, CY=H*0.52, tx=x=>CX+((x-207)/S-21-CX)*K, ty=y=>CY+((y-2)/S-141-CY)*K;
+const cliffRaw=[[795,217],[775,236],[748,234],[720,234],[695,240],[688,245],[676,265],[669,290],[666,308],[648,345],[620,415],[612,443],[595,475],[575,505],[570,530],[553,570],[542,595]];
+const cliff=cliffRaw.map(p=>[tx(p[0]),ty(p[1])]);
+const top=cliff[0], bot=cliff[cliff.length-1];
+const westPoly=[[W+60,top[1]-30],...cliff,[bot[0]-30,H+60],[-60,H+60],[-60,-60],[W+60,-60]];
+const eastPoly=[[W+60,top[1]-30],...cliff,[bot[0]-30,H+60],[W+60,H+60]];
+const P=a=>'M'+a.map(p=>p.join(',')).join('L')+'Z';
+defs.append('clipPath').attr('id','west').append('path').attr('d',P(westPoly));
+defs.append('clipPath').attr('id','east').append('path').attr('d',P(eastPoly));
+const cl=svg.append('g').attr('clip-path','url(#clip)');
+const cliffD='M'+cliff.map(p=>p.join(',')).join('L');
+cl.append('path').attr('d',cliffD).attr('fill','none').attr('stroke','#8a8a8a').attr('stroke-width',9).attr('stroke-dasharray','1.6 4').attr('transform','translate(-5,0)');
+cl.append('path').attr('d',cliffD).attr('fill','none').attr('stroke','#6f6f6f').attr('stroke-width',2.2);
+
+// Walksheds
+const c=proj(ST), mpm=85.7/mpp; // matches original circles: 5 min ≈ 430 m, 10 min ≈ 860 m
+const ov=svg.append('g').attr('clip-path','url(#clip)');
+const ring=(r,w,da,clip)=>ov.append('g').attr('clip-path',`url(#${clip})`).append('circle').attr('cx',c[0]).attr('cy',c[1]).attr('r',r).attr('fill','none').attr('stroke','#111').attr('stroke-width',w).attr('stroke-dasharray',da);
+const r5=5*mpm, r10=10*mpm;
+ring(r5,1.5,'5 5','clip');ring(r10,2,'11 8','clip');
+const ang=-14*Math.PI/180, ang2=-20*Math.PI/180;
+ov.append('line').attr('x1',c[0]).attr('y1',c[1]).attr('x2',c[0]+r10*Math.cos(ang)).attr('y2',c[1]+r10*Math.sin(ang)).attr('stroke','#111').attr('stroke-width',1.6).attr('stroke-dasharray','9 6');
+ov.append('line').attr('x1',c[0]).attr('y1',c[1]).attr('x2',c[0]+r5*Math.cos(ang2)).attr('y2',c[1]+r5*Math.sin(ang2)).attr('stroke','#111').attr('stroke-width',1.4).attr('stroke-dasharray','5 5');
+const walker='<circle cx="9" cy="3" r="2.6"/><path d="M8 7l-3 6 1 1 2-3 0 6-3 6h2.4l2.6-5 2 5H14l-2.6-6 .1-5 2 2.5 2-.7-3.5-4.4z"/>';
+function walk(dist,a,txt){const x=c[0]+dist*Math.cos(a),y=c[1]+dist*Math.sin(a);const gg=ov.append('g').attr('transform',`translate(${x},${y}) rotate(${a*180/Math.PI})`);
+  gg.append('g').attr('transform','translate(0,-27) rotate(0)').attr('fill','#000').html(walker);
+  gg.append('text').attr('x',20).attr('y',-8).attr('font-size',13).attr('font-weight',700).attr('fill','#000').attr('stroke','#000').attr('stroke-width',0.3).text(txt);}
+walk(r5*0.42,ang2,'5 min.');walk(r10*0.6,ang,'10 min.');
+ov.append('text').attr('x',tx(560)).attr('y',ty(560)).attr('font-size',11).attr('font-style','italic').attr('fill','#555').attr('transform',`rotate(-62,${tx(560)},${ty(560)})`).attr('text-anchor','middle').attr('dy',-12).text('Palisades cliff');
+// Elevator to Union City
+const ex=tx(622), ey=ty(444);
+const el=ov.append('g').attr('transform',`translate(${ex-13},${ey-13})`);
+el.append('rect').attr('width',26).attr('height',26).attr('rx',3).attr('fill','#000');
+el.append('rect').attr('x',4).attr('y',4).attr('width',18).attr('height',18).attr('rx',1).attr('fill','none').attr('stroke','#fff').attr('stroke-width',1.5);
+el.append('path').attr('d','M9 11l3-4 3 4zM9 15l3 4 3-4z').attr('fill','#fff');
+ov.append('path').attr('d',`M${ex-13},${ey} L${tx(582)},${ty(422)}`).attr('stroke','#000').attr('stroke-width',2.4).attr('stroke-dasharray','2 4').attr('stroke-linecap','round');
+ov.append('text').attr('x',ex-150).attr('y',ey+34).attr('font-size',15).attr('font-weight',700).attr('fill','#000').attr('stroke','#f1f1f1').attr('stroke-width',4).attr('paint-order','stroke').text('Elevator to Union City');
+
+// Stations (snapped to the track)
+const pts=hblr.flatMap(r=>r.g);
+const snap=p=>pts.reduce((b,q)=>Math.hypot(q[0]-p[0],q[1]-p[1])<Math.hypot(b[0]-p[0],b[1]-p[1])?q:b,pts[0]);
+const tram='<path d="M8 1h10M13 1v4" stroke="#000" stroke-width="2" fill="none"/><rect x="2" y="5" width="22" height="20" rx="4" fill="#000"/><rect x="5" y="8" width="16" height="7" rx="1.5" fill="#fff"/><circle cx="8" cy="20" r="1.8" fill="#fff"/><circle cx="18" cy="20" r="1.8" fill="#fff"/><path d="M6 25l-3 4M20 25l3 4" stroke="#000" stroke-width="2"/>';
+function station(ll,name,dx,dy,anchor){const p=proj(snap(ll));const s=ov.append('g').attr('transform',`translate(${p[0]+dx},${p[1]+dy})`);
+  s.append('rect').attr('x',-1).attr('y',-1).attr('width',28).attr('height',32).attr('rx',4).attr('fill','#ffffff').attr('opacity',0.9);
+  s.append('g').html(tram);
+  s.append('text').attr('x',anchor==='end'?-8:34).attr('y',21).attr('text-anchor',anchor||'start').attr('font-size',19).attr('font-weight',700).attr('fill','#000').attr('stroke','#f1f1f1').attr('stroke-width',4).attr('paint-order','stroke').text(name);}
+station([ST[0],ST[1]],'15th Street',8,-4);
+station([-74.0389,40.7488],'9th St–Congress St',6,-16);
+station([-74.0258,40.7594],'Lincoln Harbor',-34,-34,'end');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+.list {
+  border-top: 2px solid var(--ink);
+}
+
+.row {
+  border-bottom: 2px solid var(--border);
+}
+
+.heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.toggle {
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  &:hover .sign {
+    background: var(--tint);
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.prompt {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+// The prompt's words drop on phones; the button's `aria-expanded` still says what it does.
+.label {
+  @media (max-width: 640px) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--green);
+  transition: background-color 150ms;
+}
