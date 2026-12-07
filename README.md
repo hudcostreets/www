@@ -49,7 +49,7 @@ Content still to fill in:
 Before cutover, links into the current Squarespace site need homes:
 - Pages with no counterpart here: Press room (`/media`), Financials, Careers, Privacy, Library, the 2026 transit forum and State of the Streets event pages, the PATH press release, and the `/panynj/action`, `/panynj/volunteer` and `/viaduct/action` forms. (`public/_redirects` currently sends `/panynj/*` and `/viaduct/*` to the new campaign pages.)
 - Of the 267 URLs in the live sitemap, 245 have no page or redirect here yet: 216 event pages (`/events/*`), 11 news posts (`/news/*`) and 18 other pages (those above, plus `/events`, `/news`, `/advocacy`, `/get-involved`, `/education` and its 2 presentations, `/bike-shops`, `/citi-bike-data`, `/fixjfkblvd`, `/fixjfkblvd/action`, `/2023-hc-candidate-forum`).
-- 11 more files Squarespace hosts under `/s/` (33 MB: event flyers, IRS 990-N filings, two resolutions, the 2026 State of the Streets and transit-forum decks, a 2013 BRT study), linked from those pages. A Better PATH's letters are already copied, with redirects from their old URLs.
+- Squarespace's hosted files (`/s/*.pdf`, 22 of them) are copied into `public/docs/`, with redirects from their old URLs. The 2026 State of the Streets and transit-forum decks were recompressed to 150 dpi (12.8 → 4.1 MB, 6.9 → 1.3 MB).
 
 [hccs]: https://hudcostreets.org
 [www-dev]: https://github.com/hudcostreets/www-dev
