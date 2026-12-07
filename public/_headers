@@ -1,0 +1,6 @@
+# Until hudcostreets.org moves here, keep the site's other hosts out of search results. The site keeps them
+# afterward (new.hccs.dev, *.workers.dev previews), so these rules stay through cutover.
+https://new.hccs.dev/*
+  X-Robots-Tag: noindex
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

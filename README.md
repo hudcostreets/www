@@ -52,7 +52,6 @@ Content still to fill in:
 
 Before cutover:
 - Until the events and news are edited here, re-run `scripts/import-squarespace.py` to pick up anything new on Squarespace.
-- `pages/vision-zero/14th-st-viaduct.tsx` still links PDFs on `static1.squarespace.com`.
 - The Action Network widgets (letters and petitions) are untested since these pages were added: Action Network flagged the test machine's IP with a CAPTCHA.
 
 [DVX]: https://github.com/runsascoded/dvx
