@@ -26,7 +26,7 @@ const victories: Story[] = [
     when: '2026 · Civic Engagement',
     title: 'North Jersey Transit Forum',
     text: 'We organized the first-ever North Jersey Transit Forum, bringing together NJ TRANSIT leadership, elected officials, and hundreds of residents to build a unified vision for regional mobility — keynoted by NJ TRANSIT Chair Priya Jain.',
-    href: 'https://hudcostreets.org/2026-transit-forum',
+    href: '/2026-transit-forum',
     cta: 'Read the story →',
   },
   {
@@ -83,14 +83,14 @@ const events: Story[] = [
     when: 'Oct 22, 2026',
     title: 'State of the Streets 2026',
     text: 'Our annual community fundraiser at The View Lincoln Park. Looking back on the wins of the past year and what to prioritize in 2027.',
-    href: 'https://hudcostreets.org/events/2026-sots',
+    href: '/events/2026-sots',
     cta: 'RSVP →',
   },
   {
     when: '2026',
     title: 'North Jersey Transit Forum',
     text: 'North Jersey\'s first regional transit forum, convening NJ TRANSIT leadership, elected officials, and hundreds of residents.',
-    href: 'https://hudcostreets.org/2026-transit-forum',
+    href: '/2026-transit-forum',
     cta: 'Learn more →',
   },
 ]
@@ -113,7 +113,7 @@ const press = [
   },
   {
     source: 'Hudson County Complete Streets',
-    href: 'https://hudcostreets.org/news/press-release-path-win',
+    href: '/news/press-release-path-win',
     headline: 'Press release: our big win for better PATH service',
   },
 ]

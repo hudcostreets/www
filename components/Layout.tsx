@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
-import { type Location, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { type Location, Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router'
 import Footer from './Footer'
 import Header from './Header'
-import { titleFor } from './site'
+import { documentTitle } from './site'
 
 /**
  * Every page load starts on a history entry keyed "default", so keying scroll positions by entry alone would make a
@@ -12,7 +12,9 @@ const scrollKey = (location: Location) => location.key === 'default' ? location.
 
 export default function Layout() {
   const { pathname } = useLocation()
-  useEffect(() => { document.title = titleFor(pathname) }, [pathname])
+  const leaf = useMatches().at(-1)
+  const title = documentTitle(pathname, leaf?.handle, leaf?.loaderData)
+  useEffect(() => { document.title = title }, [title])
   return (
     <>
       <Header />

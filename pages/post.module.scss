@@ -1,0 +1,46 @@
+// An event or news post: a smaller title than other pages' (post titles run long), key facts, then the body.
+.title {
+  display: block;
+  font-size: clamp(36px, 5vw, 64px);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+  dt {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  > div {
+    min-width: 0;
+  }
+  dd {
+    margin: 4px 0 0;
+    overflow-wrap: anywhere; // some places are bare URLs
+  }
+}
+
+.byline {
+  font-size: 18px;
+  color: var(--muted-2);
+}
+
+// The body column is the prose width (`.prose`), left-aligned with the header.
+.body {
+  align-items: flex-start;
+}
+
+.image {
+  display: block;
+  max-width: min(100%, 720px);
+  height: auto;
+  border-radius: 12px;
+}

@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { RouteObject } from 'react-router'
+import type { LoaderFunction, RouteObject } from 'react-router'
 import Layout from '../components/Layout'
 import Home from '../pages/home'
 import NotFound from '../pages/not-found'
@@ -7,6 +7,18 @@ import NotFound from '../pages/not-found'
 /** A page whose code loads when it's first visited. */
 function page(path: string, load: () => Promise<{ default: ComponentType }>): RouteObject {
   return { path, lazy: async () => ({ Component: (await load()).default }) }
+}
+
+/**
+ * A page whose content comes from its `loader` (an event or news post, by slug). The loader runs before the page
+ * renders: in the prerender, on first load (`src/main.tsx`) and on navigation. `handle` names the page's title.
+ */
+function dataPage(
+  id: string,
+  path: string,
+  load: () => Promise<{ default: ComponentType, loader: LoaderFunction, handle: unknown }>,
+): RouteObject {
+  return { id, path, lazy: async () => { const m = await load(); return { Component: m.default, loader: m.loader, handle: m.handle } } }
 }
 
 /** Path → page. Every path here should also appear in `components/site.ts` (the header menus and sitemap). */
@@ -43,6 +55,32 @@ export const routes: RouteObject[] = [
       page('/donate', () => import('../pages/donate')),
       page('/sponsorship', () => import('../pages/sponsorship')),
       page('/sitemap', () => import('../pages/sitemap')),
+      page('/events', () => import('../pages/events')),
+      dataPage('event', '/events/:slug', () => import('../pages/event')),
+      page('/news', () => import('../pages/news')),
+      dataPage('news-post', '/news/:slug', () => import('../pages/news-post')),
+      // Pages carried over from the Squarespace site
+      page('/advocacy', () => import('../pages/advocacy')),
+      page('/fixjfkblvd', () => import('../pages/fixjfkblvd/index')),
+      page('/fixjfkblvd/action', () => import('../pages/fixjfkblvd/action')),
+      page('/hblr/action', () => import('../pages/hblr/action')),
+      page('/hblr/volunteer', () => import('../pages/hblr/volunteer')),
+      page('/panynj/action', () => import('../pages/panynj/action')),
+      page('/panynj/volunteer', () => import('../pages/panynj/volunteer')),
+      page('/viaduct/action', () => import('../pages/viaduct/action')),
+      page('/get-involved', () => import('../pages/get-involved')),
+      page('/bike-shops', () => import('../pages/bike-shops')),
+      page('/education', () => import('../pages/education/index')),
+      page('/education/cs-presentation', () => import('../pages/education/cs-presentation')),
+      page('/education/bike-network-presentation', () => import('../pages/education/bike-network-presentation')),
+      page('/citi-bike-data', () => import('../pages/citi-bike-data')),
+      page('/library', () => import('../pages/library')),
+      page('/2026-transit-forum', () => import('../pages/2026-transit-forum/index')),
+      page('/2023-hc-candidate-forum', () => import('../pages/2023-hc-candidate-forum')),
+      page('/media', () => import('../pages/media')),
+      page('/financials', () => import('../pages/financials')),
+      page('/careers', () => import('../pages/careers')),
+      page('/privacy', () => import('../pages/privacy')),
       { path: '*', element: <NotFound /> },
     ],
   },

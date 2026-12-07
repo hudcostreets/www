@@ -1,0 +1,69 @@
+.grid {
+  --cols: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 28px;
+  @media (max-width: 1000px) {
+    --cols: 3;
+  }
+  @media (max-width: 700px) {
+    --cols: 2;
+    gap: 28px 16px;
+  }
+}
+
+// Declared after `.grid`, so its media queries win over `.grid`'s at equal specificity.
+.small {
+  --cols: 6;
+  gap: 24px 20px;
+  @media (max-width: 1000px) {
+    --cols: 4;
+  }
+  @media (max-width: 700px) {
+    --cols: 2;
+    gap: 24px 16px;
+  }
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.photo {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  line-height: 0;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.noPhoto {
+  background: repeating-linear-gradient(135deg, #e7ebe4 0 8px, #dde3da 8px 16px);
+}
+
+.name {
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1;
+}
+
+.role {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.small .name {
+  font-size: clamp(18px, 1.5vw, 20px);
+}
+
+.small .role {
+  font-size: 14px;
+}

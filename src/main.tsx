@@ -12,7 +12,14 @@ import '../styles/global.scss'
 
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import { createBrowserRouter, matchRoutes, type RouteObject, RouterProvider } from 'react-router'
+import {
+  createBrowserRouter,
+  type LoaderFunctionArgs,
+  matchRoutes,
+  type RouteObject,
+  RouterContextProvider,
+  RouterProvider,
+} from 'react-router'
 import { routes } from './routes'
 
 /** Load the current page's code before the router starts, so hydration sees the same tree the prerender produced. */
@@ -23,11 +30,28 @@ async function resolveLazy(matched: RouteObject[]) {
   }))
 }
 
+/**
+ * Run the current page's loaders (events and news posts) up front too, and hand their data to the router, so its
+ * first render already has the content instead of a loading state.
+ */
+async function loaderData(matches: { route: RouteObject, params: LoaderFunctionArgs['params'] }[]) {
+  const data: Record<string, unknown> = {}
+  const url = new URL(window.location.href)
+  for (const { route, params } of matches) {
+    if (!route.id || typeof route.loader !== 'function') continue
+    const args: LoaderFunctionArgs = { request: new Request(url), url, pattern: route.path ?? '', params, context: new RouterContextProvider() }
+    data[route.id] = await route.loader(args)
+  }
+  return data
+}
+
 const root = document.getElementById('root')!
-await resolveLazy((matchRoutes(routes, window.location) ?? []).map(m => m.route))
+const matches = matchRoutes(routes, window.location) ?? []
+await resolveLazy(matches.map(m => m.route))
+const router = createBrowserRouter(routes, { hydrationData: { loaderData: await loaderData(matches) } })
 const app = (
   <StrictMode>
-    <RouterProvider router={createBrowserRouter(routes)} />
+    <RouterProvider router={router} />
   </StrictMode>
 )
 // Built pages arrive prerendered (`scripts/prerender.mjs`); the dev server's don't.

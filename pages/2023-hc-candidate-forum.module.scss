@@ -1,0 +1,21 @@
+.note {
+  font-size: 16px;
+  color: var(--muted-2);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 48px;
+  align-items: start;
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  ul {
+    margin: 12px 0 0;
+    padding-left: 1.2em;
+  }
+  li + li {
+    margin-top: 8px;
+  }
+}

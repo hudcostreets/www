@@ -1,16 +1,14 @@
 # Live hudcostreets.org (Squarespace) URLs → their pages in this site. Takes effect once the domain moves here.
 /home / 301
 /hblr /better-light-rail 301
-/hblr/* /better-light-rail 301
 /panynj /a-better-path 301
-/panynj/* /a-better-path 301
 /wins /impact 301
 /team /leadership 301
 /groups /coalitions 301
 /viaduct /vision-zero/14th-st-viaduct 301
-/viaduct/* /vision-zero/14th-st-viaduct 301
 /jfkblvdeastredesign /vision-zero/boulevard-east 301
 /fix-139 /vision-zero/route-139 301
+/news/category/* /news 301
 
 # Files Squarespace hosted under `/s/` → their copies in `public/docs/`.
 /s/Hudson-County-Board-of-Commisioners-PATH-Letter-of-Support.pdf /docs/abp/los-commissioners.pdf 301

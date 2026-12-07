@@ -1,0 +1,74 @@
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  a {
+    color: var(--green);
+  }
+}
+
+.year {
+  scroll-margin-top: 24px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--border);
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+.date {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted-2);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.title {
+  font-family: var(--display);
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  text-wrap: pretty;
+  &:hover {
+    color: var(--green);
+  }
+}
+
+.place {
+  font-size: 16px;
+  color: var(--muted-2);
+  overflow-wrap: anywhere; // some places are bare URLs
+}
+
+.dates {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted-2);
+}

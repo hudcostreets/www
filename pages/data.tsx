@@ -1,9 +1,11 @@
+import { Link } from 'react-router'
 import PageHeader from '../components/PageHeader'
 import css from './data.module.scss'
 
 interface DataTool {
   name: string
   text: string
+  /** An outside URL (opened in a new tab), or a path on this site. */
   href: string
   /** Link text: the tool's address. */
   host: string
@@ -36,8 +38,9 @@ const dataTools: DataTool[] = [
   {
     name: 'Library',
     text: 'Reports, studies, and reference documents.',
-    href: 'https://hudcostreets.org/library',
+    href: '/library',
     host: 'hudcostreets.org/library',
+    image: '/images/library/library.jpg',
   },
 ]
 
@@ -49,8 +52,9 @@ export default function Data() {
       </PageHeader>
       <section className="container section">
         <div className={css.grid}>
-          {dataTools.map(tool => (
-            <a key={tool.name} href={tool.href} target="_blank" rel="noreferrer" className={css.tool}>
+          {dataTools.map(tool => {
+            const local = tool.href.startsWith('/')
+            const body = <>
               <div className={css.shot}>
                 {tool.image
                   ? <img src={tool.image} alt={`${tool.name} preview`} loading="lazy" />
@@ -58,9 +62,12 @@ export default function Data() {
               </div>
               <div className={`display display-32 ${css.name}`}>{tool.name}</div>
               <div className={css.text}>{tool.text}</div>
-              <span className={css.link}>{tool.host} ↗</span>
-            </a>
-          ))}
+              <span className={css.link}>{tool.host} {local ? '→' : '↗'}</span>
+            </>
+            return local
+              ? <Link key={tool.name} to={tool.href} className={css.tool}>{body}</Link>
+              : <a key={tool.name} href={tool.href} target="_blank" rel="noreferrer" className={css.tool}>{body}</a>
+          })}
         </div>
       </section>
     </div>

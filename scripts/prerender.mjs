@@ -16,22 +16,25 @@ const defaultDescription = template.match(/<meta name="description" content="([^
 
 /** Plain text of an HTML fragment, entities left encoded (so it can go straight into an attribute). */
 const textOf = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+const attr = text => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-function fill(path, body) {
-  const title = titleFor(path)
+/** `page`: what `render` says about the page; its description (events, posts) wins over the lede's. */
+function fill(path, body, page = {}) {
+  const title = page.title ?? titleFor(path)
   const lede = body.match(/<p class="lede[^"]*"[^>]*>([\s\S]*?)<\/p>/)
-  const description = lede ? textOf(lede[1]) : defaultDescription
+  const description = page.description ? attr(page.description) : lede ? textOf(lede[1]) : defaultDescription
   const head = [
-    `<meta property="og:title" content="${title.replace(/&/g, '&amp;')}" />`,
+    `<meta property="og:title" content="${attr(title)}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${origin}${path}" />`,
     `<meta property="og:type" content="website" />`,
   ].join('\n    ')
+  // Replacer functions, so a `$&` or `$'` in page text is inserted as is.
   return template
-    .replace(/<title>[^<]*<\/title>/, `<title>${title.replace(/&/g, '&amp;')}</title>`)
-    .replace(/<meta name="description" content="[^"]*"/, `<meta name="description" content="${description}"`)
-    .replace('  </head>', `    ${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${attr(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*"/, () => `<meta name="description" content="${description}"`)
+    .replace('  </head>', () => `    ${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
 }
 
 function write(file, html) {
@@ -41,9 +44,9 @@ function write(file, html) {
 }
 
 for (const path of paths) {
-  const { html, status } = await render(path)
+  const { html, status, title, description } = await render(path)
   if (status !== 200) throw new Error(`${path}: rendered with status ${status}`)
-  write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, fill(path, html))
+  write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, fill(path, html, { title, description }))
 }
 const { html } = await render('/404')
 write('404.html', fill('/404', html))

@@ -1,11 +1,12 @@
+import { Link } from 'react-router'
 import Callout from '../../components/Callout'
 import PageHeader from '../../components/PageHeader'
 import { Grade, Step, Steps } from '../../components/Steps'
 import css from './14th-st-viaduct.module.scss'
 import { visionZeroCrumbs } from './crumbs'
-import { ExternalButton, StatRow } from './parts'
+import { StatRow } from './parts'
 
-const PETITION = 'https://hudcostreets.org/viaduct/action'
+const PETITION = '/viaduct/action'
 
 const stats = [
   { value: '6,000+', label: 'pedestrians a day' },
@@ -17,18 +18,18 @@ const stats = [
 const supporters = [
   {
     town: 'Union City',
-    letter: 'https://static1.squarespace.com/static/610c434e7283f601f262d8bd/t/635c790166a22724a41c513f/1667004673333/viaduct_stack_letter.pdf',
-    resolution: 'https://static1.squarespace.com/static/610c434e7283f601f262d8bd/t/66234d7fe2542b7b457aa31d/1713589631908/2023-10-03-Union-City-Commissioners-Agenda-22-Viaduct.pdf',
+    letter: '/docs/viaduct/los-stack.pdf',
+    resolution: '/docs/viaduct/2023-10-03-union-city-resolution.pdf',
   },
   {
     town: 'Hoboken',
-    letter: 'https://static1.squarespace.com/static/610c434e7283f601f262d8bd/t/637466b5bc2d9e543ad945c1/1668572853202/Mayor+Bhalla+Letter+of+Support+Viaduct.pdf',
-    resolution: 'https://static1.squarespace.com/static/610c434e7283f601f262d8bd/t/66234d799bd8b54266486d76/1713589625819/2023-08-23+Hoboken+City+Council+23-764+Viaduct.pdf',
+    letter: '/docs/viaduct/los-bhalla.pdf',
+    resolution: '/docs/viaduct/2023-08-23-hoboken-resolution-23-764.pdf',
   },
   {
     town: 'Jersey City',
-    letter: 'https://static1.squarespace.com/static/610c434e7283f601f262d8bd/t/637466b0a225b71e01ee2c23/1668572848756/Mayor+Fulop+Support+Letter+Viaduct.pdf',
-    resolution: 'https://static1.squarespace.com/static/610c434e7283f601f262d8bd/t/66234d829ce6db3dcb69125b/1713589635027/2023-12-13-JC-Res.+23-912-Viaduct.pdf',
+    letter: '/docs/viaduct/los-fulop.pdf',
+    resolution: '/docs/viaduct/2023-12-13-jersey-city-resolution-23-912.pdf',
   },
 ]
 
@@ -41,7 +42,7 @@ export default function FourteenthStViaduct() {
           Hoboken, Jersey City Heights and Union City. Conditions on the viaduct are hostile and unacceptable for the
           more than 6000 pedestrians and 600 cyclists who travel this route daily.
         </p>
-        <ExternalButton href={PETITION}>Sign the petition</ExternalButton>
+        <Link to={PETITION} className="pill">Sign the petition</Link>
       </PageHeader>
 
       <StatRow stats={stats} />
@@ -121,7 +122,7 @@ export default function FourteenthStViaduct() {
           </div>
           <div className={css.ctaBody}>
             <p>Take 1 minute to sign our petition for a permanent protected bike lane path on the 14th St. viaduct.</p>
-            <a href={PETITION} target="_blank" rel="noreferrer" className={`pill light ${css.ctaButton}`}>Sign the petition</a>
+            <Link to={PETITION} className={`pill light ${css.ctaButton}`}>Sign the petition</Link>
           </div>
         </div>
       </section>

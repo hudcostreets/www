@@ -1,10 +1,12 @@
 import { cloudflare } from '@cloudflare/vite-plugin'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import content from './scripts/vite-content.ts'
 
 export default defineConfig(({ command }) => ({
   plugins: [
     react(),
+    content(),
     cloudflare({
       // Built sites serve prerendered pages and a real 404 (`wrangler.jsonc`). The dev server prerenders nothing, so it
       // falls back to the app shell and lets the router render each page.

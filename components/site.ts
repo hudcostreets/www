@@ -46,6 +46,7 @@ export const nav: NavGroup[] = [
   { label: 'Data', path: '/data', pages: [] },
   { label: 'Get Involved', path: '/membership', pages: [
     { path: '/calendar', label: 'Calendar' },
+    { path: '/events', label: 'Events' },
     { path: '/membership', label: 'Membership' },
     { path: '/newsletter', label: 'Newsletter' },
     { path: '/sponsorship', label: 'Sponsorship' },
@@ -54,6 +55,7 @@ export const nav: NavGroup[] = [
     { path: '/our-story', label: 'Our Story' },
     { path: '/vision', label: 'Vision' },
     { path: '/leadership', label: 'Leadership' },
+    { path: '/news', label: 'News' },
     { path: '/contact', label: 'Contact' },
   ] },
 ]
@@ -70,8 +72,53 @@ const otherPages: PageLink[] = [
   { path: '/sitemap', label: 'Sitemap' },
 ]
 
+/**
+ * Pages carried over from the Squarespace site that aren't in the header menus, keyed by the menu each belongs under.
+ * `/sitemap` lists them in that menu's column.
+ */
+export const unlisted: Record<string, PageLink[]> = {
+  'Campaigns': [
+    { path: '/advocacy', label: 'Advocacy' },
+    { path: '/fixjfkblvd', label: '#FixJFKBlvd' },
+  ],
+  'Impact': [
+    { path: '/2026-transit-forum', label: '2026 North Jersey Transit Forum' },
+    { path: '/2023-hc-candidate-forum', label: '2023 Candidate Forum' },
+  ],
+  'Data': [
+    { path: '/citi-bike-data', label: 'Citi Bike Data' },
+    { path: '/library', label: 'Library' },
+  ],
+  'Get Involved': [
+    { path: '/get-involved', label: 'Get Involved' },
+    { path: '/education', label: 'Education' },
+    { path: '/bike-shops', label: 'Bike Shops' },
+  ],
+  'About': [
+    { path: '/media', label: 'Press Room' },
+    { path: '/financials', label: 'Financials' },
+    { path: '/careers', label: 'Careers' },
+    { path: '/privacy', label: 'Privacy Policy' },
+  ],
+}
+
+/** Petition, letter, volunteer and slide pages, linked from their parent pages (and from flyers and QR codes). */
+const subPages: PageLink[] = [
+  { path: '/fixjfkblvd/action', label: '#FixJFKBlvd: Take Action' },
+  { path: '/hblr/action', label: 'Better Light Rail: Take Action' },
+  { path: '/hblr/volunteer', label: 'Better Light Rail: Volunteer' },
+  { path: '/panynj/action', label: 'A Better PATH: Take Action' },
+  { path: '/panynj/volunteer', label: 'A Better PATH: Volunteer' },
+  { path: '/viaduct/action', label: '14th St. Viaduct: Take Action' },
+  { path: '/education/cs-presentation', label: 'What Are Complete Streets?' },
+  { path: '/education/bike-network-presentation', label: 'Benefits of a Cycling Network' },
+]
+
 const labels = new Map(
-  [...nav.flatMap(g => g.pages), ...campaigns, ...visionZeroProjects, ...otherPages].map(p => [p.path, p.label]),
+  [
+    ...nav.flatMap(g => g.pages), ...campaigns, ...visionZeroProjects, ...otherPages,
+    ...Object.values(unlisted).flat(), ...subPages,
+  ].map(p => [p.path, p.label]),
 )
 
 /**
@@ -82,4 +129,16 @@ export function titleFor(path: string): string {
   const p = path.replace(/\/$/, '') || '/'
   if (p === '/') return siteName
   return `${labels.get(p) ?? 'Page not found'} · ${siteName}`
+}
+
+/** Route `handle` for a page whose title and description come from its loader's data (an event, a news post). */
+export interface PageHandle<Data = unknown> {
+  title?: (data: Data) => string | undefined
+  description?: (data: Data) => string | undefined
+}
+
+/** `titleFor`, or the page's own title when its route `handle` provides one. */
+export function documentTitle(path: string, handle?: unknown, data?: unknown): string {
+  const own = (handle as PageHandle | undefined)?.title?.(data)
+  return own ? `${own} · ${siteName}` : titleFor(path)
 }

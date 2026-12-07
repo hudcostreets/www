@@ -3,23 +3,22 @@ import css from './Footer.module.scss'
 
 interface FooterLink {
   label: string
-  /** Site path, or a full URL for pages that only exist on the current hudcostreets.org. */
+  /** Site path, or a full URL for another site. */
   to: string
 }
 
-// Press room, Financials, Careers and Privacy aren't in the redesign yet; they link to the live site until ported.
 const columns: { title: string, links: FooterLink[] }[] = [
   { title: 'For press & officials', links: [
-    { label: 'Press room', to: 'https://hudcostreets.org/media' },
+    { label: 'Press room', to: '/media' },
     { label: 'Leadership', to: '/leadership' },
-    { label: 'Financials & 990s', to: 'https://hudcostreets.org/financials' },
+    { label: 'Financials & 990s', to: '/financials' },
     { label: 'Contact', to: '/contact' },
   ] },
   { title: 'Organization', links: [
     { label: 'Our story', to: '/our-story' },
-    { label: 'Careers', to: 'https://hudcostreets.org/careers' },
+    { label: 'Careers', to: '/careers' },
     { label: 'Sponsorship', to: '/sponsorship' },
-    { label: 'Privacy', to: 'https://hudcostreets.org/privacy' },
+    { label: 'Privacy', to: '/privacy' },
   ] },
 ]
 

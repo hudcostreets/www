@@ -1,0 +1,18 @@
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.outlet {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.date {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--muted-2);
+}

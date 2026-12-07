@@ -1,0 +1,16 @@
+---
+title: TD 5 Boro Tour
+start: '2024-05-05T07:00:00-04:00'
+end: '2024-05-05T17:00:00-04:00'
+location:
+  name: Lower Manhattan
+  address: New York, NY
+  lat: 40.72086
+  lng: -74.000669
+image: /images/events/bny-h-403x-2fe3a863.webp
+excerpt: 'For more information on the TD Five Boro Tour please visit: https://www.bike.nyc/events/td-five-boro-bike-tour/'
+---
+
+For more information on the TD Five Boro Tour please visit:\
+\
+[https://www.bike.nyc/events/td-five-boro-bike-tour/](https://www.bike.nyc/events/td-five-boro-bike-tour/)

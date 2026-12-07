@@ -1,0 +1,21 @@
+.facts {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.seal {
+  line-height: 0;
+  img {
+    width: 120px;
+    height: auto;
+  }
+}
+
+.year {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}

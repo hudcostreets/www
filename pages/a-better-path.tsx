@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import CampaignAsks, { type Ask, AskImage } from '../components/CampaignAsks'
 import CampaignCallout from '../components/CampaignCallout'
 import CampaignHero from '../components/CampaignHero'
@@ -7,7 +8,7 @@ import { type Stat } from '../components/Stats'
 import WinBanners, { type Win } from '../components/WinBanners'
 import css from './a-better-path.module.scss'
 
-const letterUrl = 'https://hudcostreets.org/panynj/action'
+const letterUrl = '/panynj/action'
 
 const stats: Stat[] = [
   { value: '8,000+', label: 'residents and NJ electeds mobilized' },
@@ -26,7 +27,7 @@ const wins: Win[] = [
   {
     date: 'Nov 2025',
     title: 'THE PORT AUTHORITY COMMITTED TO BETTER PATH SERVICE',
-    href: 'https://hudcostreets.org/news/press-release-path-win',
+    href: '/news/press-release-path-win',
     linkText: 'Read the press release',
   },
 ]
@@ -135,7 +136,7 @@ export default function ABetterPath() {
           + 'interests in Essex and Hudson alike — the backbone that makes transit-oriented growth possible on both '
           + 'sides of the rivers.'
         }
-        action={<a href={letterUrl} target="_blank" rel="noreferrer" className="pill">Write a letter</a>}
+        action={<Link to={letterUrl} className="pill">Write a letter</Link>}
         stats={stats}
       >
         <div className={css.photo}>
@@ -196,10 +197,10 @@ export default function ABetterPath() {
         text="Take 2 minutes to send a letter to decision makers asking for more PATH trains on weekends and off-peak, and extending the network to Newark Airport. Or join us canvassing at PATH stations on Saturdays."
         actions={
           <>
-            <a href={letterUrl} target="_blank" rel="noreferrer" className="pill light">Write a letter</a>
-            <a href="https://hudcostreets.org/panynj/volunteer" target="_blank" rel="noreferrer" className="pill outline">
+            <Link to={letterUrl} className="pill light">Write a letter</Link>
+            <Link to="/panynj/volunteer" className="pill outline">
               Canvass with us
-            </a>
+            </Link>
           </>
         }
       />

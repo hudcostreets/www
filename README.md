@@ -24,6 +24,7 @@ pnpm build      # → dist/: client assets with every page prerendered (scripts/
 | Path | What |
 |---|---|
 | `pages/` | One file per page (plus a `.module.scss` where it has its own styles) |
+| `content/events/`, `content/news/` | One Markdown file per event and news post (YAML front matter, then the body). Rendered to HTML at build time (`scripts/vite-content.ts`), with raw HTML escaped |
 | `components/` | Shared pieces (header, footer, page header, steps, stats, callouts, FAQ lists, card grids, sliders, …); `site.ts` lists every page and the menus |
 | `styles/global.scss` | Colors, fonts, type scale, buttons |
 | `public/images/`, `public/docs/` | Photos, logos, PDFs |
@@ -31,26 +32,30 @@ pnpm build      # → dist/: client assets with every page prerendered (scripts/
 | `public/_redirects` | Old hudcostreets.org URLs → new pages |
 | `src/` | App entry, route table, and the build-time renderer |
 | `scripts/prerender.mjs` | Writes each page's HTML into the build |
+| `scripts/import-squarespace.py` | Imports events and news from the Squarespace site into `content/` and `public/images/`; re-runnable until cutover (byte-identical output) |
+| `originals/` | Unserved originals, tracked with [DVX] (`*.dvc` in Git, bytes in the R2 bucket `hccs-media`): Jack's design export, and everything taken from Squarespace (PDFs, full-size images, `manifest.json` of source URLs) |
 | `worker/` | Worker entry (static assets today) |
 
 ## Status
 
-All 29 pages in the design are ported, each prerendered with its own title and description. Not deployed yet; `hudcostreets.org` stays on Squarespace until cutover.
+A drop-in replacement for the Squarespace site: every URL in its sitemap (267) has a page here at the same path, or (for the 11 the redesign renamed, like `/hblr`) a redirect; so do its 22 hosted PDFs (`/s/*.pdf`). Besides the redesign's 29 pages, that's 216 events, 9 news posts and 21 other pages, 277 prerendered pages in all. Not deployed yet; `hudcostreets.org` stays on Squarespace until cutover.
 
 Content still to fill in:
 - Lorem ipsum from the design on 7 Vision Zero project pages: Bike Network, Braddock Park, Paterson Plank Road, both JFK Blvd pages, Route 139, Willow Avenue.
 - Better Light Rail's Bayfront card stops mid-sentence ("…making it possible for this mixed"), as in the design.
 - Better Buses has no petition yet; the design's form was a placeholder. Once there's an Action Network letter, it's `<CampaignCallout wide …><ActionNetworkLetter slug=… /></CampaignCallout>`.
-- The home page's "Next up" event (Festa Italiana, Nov 1) is fixed text from the design.
+- The home page's "Next up" event (Festa Italiana, Nov 1) is fixed text from the design; Festa Italiana's own description (from Squarespace) says Sunday, October 11.
 - Typos kept from the design: "Passiac", "safetly", "Vorhees", "was mean to", "in our efforts to improving safety", "3 resolution of support".
 - Left out, as the design marks them as placeholders: older newsletter issues, a donation-form embed, sponsor logos and tiers, screenshots on the Data page.
 - Contact, Leadership, Our Story, Sitemap and Vision have no lede, so they use the site-wide description.
+- The pages carried over from Squarespace aren't in the header menus yet (they're in the sitemap). Some overlap the redesign: `/get-involved` and `/membership`, `/fixjfkblvd` and `/better-buses`; `/citi-bike-data` mostly points at ctbk.dev.
 
-Before cutover, links into the current Squarespace site need homes:
-- Pages with no counterpart here: Press room (`/media`), Financials, Careers, Privacy, Library, the 2026 transit forum and State of the Streets event pages, the PATH press release, and the `/panynj/action`, `/panynj/volunteer` and `/viaduct/action` forms. (`public/_redirects` currently sends `/panynj/*` and `/viaduct/*` to the new campaign pages.)
-- Of the 267 URLs in the live sitemap, 245 have no page or redirect here yet: 216 event pages (`/events/*`), 11 news posts (`/news/*`) and 18 other pages (those above, plus `/events`, `/news`, `/advocacy`, `/get-involved`, `/education` and its 2 presentations, `/bike-shops`, `/citi-bike-data`, `/fixjfkblvd`, `/fixjfkblvd/action`, `/2023-hc-candidate-forum`).
-- Squarespace's hosted files (`/s/*.pdf`, 22 of them) are copied into `public/docs/`, with redirects from their old URLs. The 2026 State of the Streets and transit-forum decks were recompressed to 150 dpi (12.8 → 4.1 MB, 6.9 → 1.3 MB).
+Before cutover:
+- Until the events and news are edited here, re-run `scripts/import-squarespace.py` to pick up anything new on Squarespace.
+- `pages/vision-zero/14th-st-viaduct.tsx` still links PDFs on `static1.squarespace.com`.
+- The Action Network widgets (letters and petitions) are untested since these pages were added: Action Network flagged the test machine's IP with a CAPTCHA.
 
+[DVX]: https://github.com/runsascoded/dvx
 [hccs]: https://hudcostreets.org
 [www-dev]: https://github.com/hudcostreets/www-dev
 [www]: https://github.com/hudcostreets/www

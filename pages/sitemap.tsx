@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import PageHeader from '../components/PageHeader'
-import { campaigns, donate, nav, siteName, visionZeroProjects, type PageLink } from '../components/site'
+import { campaigns, donate, nav, siteName, unlisted, visionZeroProjects, type PageLink } from '../components/site'
 import css from './sitemap.module.scss'
 
 interface Column {
@@ -15,19 +15,23 @@ const visionZero = campaigns.find(c => c.path === '/vision-zero')
 
 /**
  * One column per header menu. Campaigns splits into transit campaigns and Vision Zero's corridor projects; a menu with
- * no sub-pages lists its own page.
+ * no sub-pages lists its own page. Pages outside the menus (`unlisted`) follow in their menu's column.
  */
 const columns: Column[] = [
-  ...nav.map(group => ({
-    label: group.label,
-    path: group.path,
-    lists: group.label === 'Campaigns'
-      ? [
-        { heading: { path: '', label: 'Transit' }, pages: campaigns.filter(c => c !== visionZero) },
-        ...(visionZero ? [{ heading: visionZero, pages: visionZeroProjects }] : []),
-      ]
-      : [{ pages: group.pages.length ? group.pages : [{ path: group.path, label: group.label }] }],
-  })),
+  ...nav.map(group => {
+    const more = unlisted[group.label] ?? []
+    return {
+      label: group.label,
+      path: group.path,
+      lists: group.label === 'Campaigns'
+        ? [
+          { heading: { path: '', label: 'Transit' }, pages: campaigns.filter(c => c !== visionZero) },
+          ...(visionZero ? [{ heading: visionZero, pages: visionZeroProjects }] : []),
+          ...(more.length ? [{ heading: { path: '', label: 'More' }, pages: more }] : []),
+        ]
+        : [{ pages: [...(group.pages.length ? group.pages : [{ path: group.path, label: group.label }]), ...more] }],
+    }
+  }),
   { label: 'Support', path: donate.path, dark: true, lists: [{ pages: [donate] }] },
 ]
 

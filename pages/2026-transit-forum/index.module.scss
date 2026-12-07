@@ -1,0 +1,54 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.anchor {
+  scroll-margin-top: 24px;
+}
+
+.time {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--muted-2);
+}
+
+.campaigns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: center;
+  a {
+    display: block;
+    line-height: 0;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: contain;
+  }
+  @media (max-width: 560px) {
+    gap: 12px;
+  }
+}
+
+// The map is portrait; at full width it would run well past a screen's height.
+.map {
+  max-width: 560px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.tier {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

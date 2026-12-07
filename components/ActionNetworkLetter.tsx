@@ -4,10 +4,11 @@ import css from './ActionNetworkLetter.module.scss'
 const stylesheet = 'https://actionnetwork.org/css/style-embed-v3.css'
 
 /**
- * An Action Network letter-campaign widget, in a white box. Its script fills `#can-letter-area-<slug>`; it's added on
- * mount and removed on unmount, so the widget renders again when the page is revisited.
+ * An Action Network letter-campaign (or, with `kind="petition"`, petition) widget, in a white box. Its script fills
+ * `#can-<kind>-area-<slug>`; it's added on mount and removed on unmount, so the widget renders again when the page is
+ * revisited.
  */
-export default function ActionNetworkLetter({ slug }: { slug: string }) {
+export default function ActionNetworkLetter({ slug, kind = 'letter' }: { slug: string, kind?: 'letter' | 'petition' }) {
   useEffect(() => {
     if (!document.querySelector(`link[href="${stylesheet}"]`)) {
       const link = document.createElement('link')
@@ -19,7 +20,8 @@ export default function ActionNetworkLetter({ slug }: { slug: string }) {
     let script: HTMLScriptElement | undefined
     const timer = setTimeout(() => {
       script = document.createElement('script')
-      script.src = `https://actionnetwork.org/widgets/v6/letter/${slug}?format=js&source=widget`
+      // Petitions load from v5, as on the old site; letters from v6.
+      script.src = `https://actionnetwork.org/widgets/${kind === 'petition' ? 'v5' : 'v6'}/${kind}/${slug}?format=js&source=widget`
       script.async = true
       document.body.append(script)
     })
@@ -27,10 +29,10 @@ export default function ActionNetworkLetter({ slug }: { slug: string }) {
       clearTimeout(timer)
       script?.remove()
     }
-  }, [slug])
+  }, [slug, kind])
   return (
     <div className={css.frame}>
-      <div id={`can-letter-area-${slug}`} className={css.area} />
+      <div id={`can-${kind}-area-${slug}`} className={css.area} />
     </div>
   )
 }
