@@ -33,7 +33,7 @@ pnpm build      # → dist/: client assets with every page prerendered (scripts/
 | `src/` | App entry, route table, and the build-time renderer |
 | `scripts/prerender.mjs` | Writes each page's HTML into the build |
 | `scripts/import-squarespace.py` | Imports events and news from the Squarespace site into `content/` and `public/images/`; re-runnable until cutover (byte-identical output) |
-| `originals/` | Unserved originals, tracked with [DVX] (`*.dvc` in Git, bytes in the R2 bucket `hccs-media`): Jack's design export, and everything taken from Squarespace (PDFs, full-size images, `manifest.json` of source URLs) |
+| `originals/` | Unserved originals, tracked with [DVX] (`*.dvc` in Git; the bytes go to the R2 bucket `hccs-media`, which doesn't exist yet, so for now they're only in a local DVX cache): Jack's design export, and everything taken from Squarespace (PDFs, full-size images, `manifest.json` of source URLs) |
 | `worker/` | Worker entry (static assets today) |
 
 ## Status

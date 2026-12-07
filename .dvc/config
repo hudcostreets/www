@@ -1,0 +1,6 @@
+[core]
+    remote = r2
+['remote "r2"']
+    url = s3://hccs-media
+    endpointurl = https://2363642879f18d37d52dca114059937e.r2.cloudflarestorage.com
+    region = auto
