@@ -8,8 +8,8 @@ The site is built to be edited with make-it-so: members propose changes in plain
 
 ## Repos
 
-- [`hudcostreets/www-dev`][www-dev] (private): where work happens. Every branch builds a preview (Worker `hccs-www-preview`).
-- [`hudcostreets/www`][www] (public): what's live. Production (Worker `hccs-www`) builds from its `main`; going live is a fast-forward push of `www-dev`'s `main` here.
+- [`hudcostreets/www-dev`][www-dev] (private): where work happens. Every branch is to build a preview (Worker `hccs-www-preview`); not set up yet.
+- [`hudcostreets/www`][www] (public): what's live. Production (Worker `hccs-www`, at [new.hccs.dev] until cutover) deploys from its `main`; going live is a fast-forward push of `www-dev`'s `main` here. Until CI deploys exist, production is deployed by hand (below).
 
 ## Develop
 
@@ -17,6 +17,7 @@ The site is built to be edited with make-it-so: members propose changes in plain
 pnpm install
 pnpm dev        # http://localhost:4454
 pnpm build      # → dist/: client assets with every page prerendered (scripts/prerender.mjs), plus the Worker
+pnpm exec wrangler deploy  # production; needs CLOUDFLARE_API_TOKEN (Workers Scripts edit in the HCCS account)
 ```
 
 ## Layout
@@ -38,7 +39,7 @@ pnpm build      # → dist/: client assets with every page prerendered (scripts/
 
 ## Status
 
-A drop-in replacement for the Squarespace site: every URL in its sitemap (267) has a page here at the same path, or (for the 11 the redesign renamed, like `/hblr`) a redirect; so do its 22 hosted PDFs (`/s/*.pdf`). Besides the redesign's 29 pages, that's 216 events, 9 news posts and 21 other pages, 277 prerendered pages in all. Not deployed yet; `hudcostreets.org` stays on Squarespace until cutover.
+A drop-in replacement for the Squarespace site: every URL in its sitemap (267) has a page here at the same path, or (for the 11 the redesign renamed, like `/hblr`) a redirect; so do its 22 hosted PDFs (`/s/*.pdf`). Besides the redesign's 29 pages, that's 216 events, 9 news posts and 21 other pages, 277 prerendered pages in all. Live at [new.hccs.dev], which `public/_headers` keeps out of search results; `hudcostreets.org` stays on Squarespace until cutover.
 
 Content still to fill in:
 - Lorem ipsum from the design on 7 Vision Zero project pages: Bike Network, Braddock Park, Paterson Plank Road, both JFK Blvd pages, Route 139, Willow Avenue.
@@ -56,5 +57,6 @@ Before cutover:
 
 [DVX]: https://github.com/runsascoded/dvx
 [hccs]: https://hudcostreets.org
+[new.hccs.dev]: https://new.hccs.dev
 [www-dev]: https://github.com/hudcostreets/www-dev
 [www]: https://github.com/hudcostreets/www
