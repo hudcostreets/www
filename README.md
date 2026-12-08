@@ -49,7 +49,7 @@ Content still to fill in:
 - Typos kept from the design: "Passiac", "safetly", "Vorhees", "was mean to", "in our efforts to improving safety", "3 resolution of support".
 - Left out, as the design marks them as placeholders: older newsletter issues, a donation-form embed, sponsor logos and tiers, screenshots on the Data page.
 - Contact, Leadership, Our Story, Sitemap and Vision have no lede, so they use the site-wide description.
-- The pages carried over from Squarespace aren't in the header menus yet (they're in the sitemap). Some overlap the redesign: `/get-involved` and `/membership`, `/fixjfkblvd` and `/better-buses`; `/citi-bike-data` mostly points at ctbk.dev.
+- Most pages carried over from Squarespace are in the header menus. Three overlap the redesign and are only in the sitemap until merged: `/advocacy` (the campaigns), `/fixjfkblvd` (Better Buses) and `/get-involved` (Membership). `/citi-bike-data` mostly points at ctbk.dev.
 
 Before cutover:
 - Until the events and news are edited here, re-run `scripts/import-squarespace.py` to pick up anything new on Squarespace.

@@ -42,20 +42,33 @@ export const nav: NavGroup[] = [
     { path: '/coalitions', label: 'Coalitions' },
     { path: '/partners', label: 'Partners' },
   ] },
-  { label: 'Impact', path: '/impact', pages: [] },
-  { label: 'Data', path: '/data', pages: [] },
+  { label: 'Impact', path: '/impact', pages: [
+    { path: '/impact', label: 'Impact' },
+    { path: '/2026-transit-forum', label: '2026 North Jersey Transit Forum' },
+    { path: '/2023-hc-candidate-forum', label: '2023 Candidate Forum' },
+  ] },
+  { label: 'Data', path: '/data', pages: [
+    { path: '/data', label: 'Data' },
+    { path: '/citi-bike-data', label: 'Citi Bike Data' },
+    { path: '/library', label: 'Library' },
+  ] },
   { label: 'Get Involved', path: '/membership', pages: [
     { path: '/calendar', label: 'Calendar' },
     { path: '/events', label: 'Events' },
     { path: '/membership', label: 'Membership' },
     { path: '/newsletter', label: 'Newsletter' },
     { path: '/sponsorship', label: 'Sponsorship' },
+    { path: '/education', label: 'Education' },
+    { path: '/bike-shops', label: 'Bike Shops' },
   ] },
   { label: 'About', path: '/our-story', pages: [
     { path: '/our-story', label: 'Our Story' },
     { path: '/vision', label: 'Vision' },
     { path: '/leadership', label: 'Leadership' },
     { path: '/news', label: 'News' },
+    { path: '/media', label: 'Press Room' },
+    { path: '/financials', label: 'Financials' },
+    { path: '/careers', label: 'Careers' },
     { path: '/contact', label: 'Contact' },
   ] },
 ]
@@ -64,40 +77,27 @@ export const donate: PageLink = { path: '/donate', label: 'Donate' }
 
 export const siteName = 'Hudson County Complete Streets'
 
-/** Pages reachable outside the header menus. */
+/** Pages outside the header menus, and tab titles that differ from a page's menu label (later entries win). */
 const otherPages: PageLink[] = [
   donate,
   { path: '/impact', label: 'Impact & Events' },
-  { path: '/data', label: 'Data' },
   { path: '/sitemap', label: 'Sitemap' },
 ]
 
 /**
  * Pages carried over from the Squarespace site that aren't in the header menus, keyed by the menu each belongs under.
- * `/sitemap` lists them in that menu's column.
+ * `/sitemap` lists them in that menu's column. The first three overlap the redesign's pages (`/advocacy` the
+ * campaigns, `/fixjfkblvd` Better Buses, `/get-involved` Membership), so they stay out of the menus until merged.
  */
 export const unlisted: Record<string, PageLink[]> = {
   'Campaigns': [
     { path: '/advocacy', label: 'Advocacy' },
     { path: '/fixjfkblvd', label: '#FixJFKBlvd' },
   ],
-  'Impact': [
-    { path: '/2026-transit-forum', label: '2026 North Jersey Transit Forum' },
-    { path: '/2023-hc-candidate-forum', label: '2023 Candidate Forum' },
-  ],
-  'Data': [
-    { path: '/citi-bike-data', label: 'Citi Bike Data' },
-    { path: '/library', label: 'Library' },
-  ],
   'Get Involved': [
     { path: '/get-involved', label: 'Get Involved' },
-    { path: '/education', label: 'Education' },
-    { path: '/bike-shops', label: 'Bike Shops' },
   ],
   'About': [
-    { path: '/media', label: 'Press Room' },
-    { path: '/financials', label: 'Financials' },
-    { path: '/careers', label: 'Careers' },
     { path: '/privacy', label: 'Privacy Policy' },
   ],
 }
