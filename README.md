@@ -53,7 +53,7 @@ Content still to fill in:
 
 Before cutover:
 - Until the events and news are edited here, re-run `scripts/import-squarespace.py` to pick up anything new on Squarespace.
-- The Action Network widgets (letters and petitions) are untested since these pages were added: Action Network flagged the test machine's IP with a CAPTCHA.
+- The five Action Network widgets (letters and petitions) render their forms on new.hccs.dev (checked 2026-12-08, no CAPTCHA). Submitting one is untested, since a test would sign or send for real; try one with a real signer before cutover.
 
 [DVX]: https://github.com/runsascoded/dvx
 [hccs]: https://hudcostreets.org
