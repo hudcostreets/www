@@ -50,7 +50,7 @@ GitHub Actions builds and deploys in separate jobs. The build runs page code (th
 | `scripts/prerender.mjs` | Writes each page's HTML into the build |
 | `scripts/check-deploy.mjs` | Checks a build's generated Worker config before CI deploys it |
 | `scripts/import-squarespace.py` | Imports events and news from the Squarespace site into `content/` and `public/images/`; re-runnable until cutover (byte-identical output) |
-| `originals/` | Unserved originals, tracked with [DVX] (`*.dvc` in Git; the bytes go to the R2 bucket `hccs-media`, which doesn't exist yet, so for now they're only in a local DVX cache): Jack's design export, and everything taken from Squarespace (PDFs, full-size images, `manifest.json` of source URLs) |
+| `originals/` | Unserved originals, tracked with [DVX] (`*.dvc` in Git; the bytes go to the private R2 bucket `hccs-media`, via the AWS profile `hccs-media` in `~/.aws/credentials`): Jack's design export, and everything taken from Squarespace (PDFs, full-size images, `manifest.json` of source URLs) |
 | `worker/` | Worker entry (static assets today) |
 
 ## Status
