@@ -8,8 +8,8 @@ The site is built to be edited with make-it-so: members propose changes in plain
 
 ## Repos
 
-- [`hudcostreets/www-dev`][www-dev] (private): where work happens. Every branch is to build a preview (Worker `hccs-www-preview`); not set up yet.
-- [`hudcostreets/www`][www] (public): what's live. Production (Worker `hccs-www`, at [new.hccs.dev] until cutover) deploys from its `main`; going live is a fast-forward push of `www-dev`'s `main` here. Until CI deploys exist, production is deployed by hand (below).
+- [`hudcostreets/www-dev`][www-dev] (private): where work happens. Every branch builds a preview (Worker `hccs-www-preview`) at `https://<branch>-hccs-www-preview.hccs-ctbk.workers.dev`, linked from the commit's `preview` status.
+- [`hudcostreets/www`][www] (public): what's live. Production (Worker `hccs-www`, at [new.hccs.dev] until cutover) deploys from its `main`; going live is a fast-forward push of `www-dev`'s `main` here.
 
 ## Develop
 
@@ -17,8 +17,23 @@ The site is built to be edited with make-it-so: members propose changes in plain
 pnpm install
 pnpm dev        # http://localhost:4454
 pnpm build      # → dist/: client assets with every page prerendered (scripts/prerender.mjs), plus the Worker
-pnpm exec wrangler deploy  # production; needs CLOUDFLARE_API_TOKEN (Workers Scripts edit in the HCCS account)
+pnpm test       # vitest
 ```
+
+## Deploys
+
+GitHub Actions builds and deploys in separate jobs. The build runs page code (the prerender imports every page), and pages can be written by make-it-so's agent, so build jobs hold no credentials. Deploy jobs check the build's Worker config against `wrangler.jsonc` (`scripts/check-deploy.mjs`: name, routes, bindings) and restore `public/_headers` and `public/_redirects` before uploading.
+
+| Workflow | Runs in | Does |
+|---|---|---|
+| `preview-build.yml` | `www-dev`, every branch | Tests and builds with `CLOUDFLARE_ENV=preview`; no secrets |
+| `preview-deploy.yml` | `www-dev`, always as defined on `main` | Uploads a `hccs-www-preview` version aliased by branch. Repository secret `CLOUDFLARE_API_TOKEN` |
+| `deploy.yml` | `www`, `main` | Builds, then uploads and deploys a `hccs-www` version. `production` environment secret `CLOUDFLARE_API_TOKEN` |
+
+- Each token can deploy only its own Worker (Cloudflare's per-Worker Editor role).
+- CI deploys don't change routes or custom domains (`wrangler versions upload` + `versions deploy`). Change those by hand with `wrangler triggers deploy`, using a token with Workers Routes edit on the zone.
+- `www-dev` is a private repo on GitHub's free plan, which has no environments for private repos, so its token is a repository secret. Any workflow on any branch could read it; only developers can add workflows (make-it-so refuses `.github/`).
+- By hand: `pnpm build && pnpm exec wrangler deploy` (production), or `CLOUDFLARE_ENV=preview pnpm build` then `pnpm exec wrangler versions upload --config dist/hccs_www/wrangler.json --preview-alias <name>`.
 
 ## Layout
 
@@ -33,6 +48,7 @@ pnpm exec wrangler deploy  # production; needs CLOUDFLARE_API_TOKEN (Workers Scr
 | `public/_redirects` | Old hudcostreets.org URLs → new pages |
 | `src/` | App entry, route table, and the build-time renderer |
 | `scripts/prerender.mjs` | Writes each page's HTML into the build |
+| `scripts/check-deploy.mjs` | Checks a build's generated Worker config before CI deploys it |
 | `scripts/import-squarespace.py` | Imports events and news from the Squarespace site into `content/` and `public/images/`; re-runnable until cutover (byte-identical output) |
 | `originals/` | Unserved originals, tracked with [DVX] (`*.dvc` in Git; the bytes go to the R2 bucket `hccs-media`, which doesn't exist yet, so for now they're only in a local DVX cache): Jack's design export, and everything taken from Squarespace (PDFs, full-size images, `manifest.json` of source URLs) |
 | `worker/` | Worker entry (static assets today) |

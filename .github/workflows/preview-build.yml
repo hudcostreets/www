@@ -1,0 +1,49 @@
+name: Preview build
+
+# Builds every branch of the private `hudcostreets/www-dev` as the `hccs-www-preview` Worker. This job holds no
+# credentials: the build runs page code (the prerender imports every page), and pages can be agent-written proposals.
+# `Preview deploy`, which always runs as defined on `main`, checks the output and uploads it.
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: preview-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.repository == 'hudcostreets/www-dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+        env:
+          CLOUDFLARE_ENV: preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            dist/client
+            dist/hccs_www
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7

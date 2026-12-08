@@ -1,0 +1,74 @@
+name: Preview deploy
+
+# Uploads each successful `Preview build` as a version of the `hccs-www-preview` Worker, aliased by branch:
+# https://<branch>-hccs-www-preview.hccs-ctbk.workers.dev. `workflow_run` always runs this file as it is on `main`, so a
+# branch can't change what runs next to the token. The build's output is checked against `main`'s `wrangler.jsonc`
+# (`scripts/check-deploy.mjs`: name, routes, bindings), and `main`'s `_headers` and `_redirects` replace the build's.
+# A branch that changes `wrangler.jsonc` gets no preview until that change is on `main`.
+on:
+  workflow_run:
+    workflows: [Preview build]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read     # download the build's artifact
+  statuses: write   # link the preview from the commit (and its PR)
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: preview-deploy-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'hudcostreets/www-dev' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.HCCS_CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install trusted deployment dependencies
+        run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Check the build's Worker config; restore trusted headers and redirects
+        run: |
+          node scripts/check-deploy.mjs dist preview
+          cp public/_headers public/_redirects dist/client/
+      - name: Upload a preview version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          # Aliases are lowercase letters, digits and dashes, starting with a letter: `feat/Foo_bar` → `feat-foo-bar`.
+          alias=$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9' '-' | tr -s '-' | sed 's/^-//' | cut -c1-40 | sed 's/-$//')
+          case "$alias" in [a-z]*) ;; *) alias="b-$alias" ;; esac
+          mkdir -p tmp
+          export WRANGLER_OUTPUT_FILE_PATH="$PWD/tmp/wrangler-output.ndjson"
+          node_modules/.bin/wrangler versions upload --config dist/hccs_www/wrangler.json \
+            --preview-alias "$alias" --tag "${SHA:0:12}" --message "$BRANCH ${SHA:0:12}" 2>&1 | tee tmp/versions-upload.log
+          url=$(node -e 'const fs = require("fs"); const e = fs.readFileSync(process.argv[1], "utf8").trim().split("\n").map(JSON.parse).find(e => e.type === "version-upload"); console.log(e.preview_alias_url)' "$WRANGLER_OUTPUT_FILE_PATH")
+          echo "Preview of \`$BRANCH\`: $url" >> "$GITHUB_STEP_SUMMARY"
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=success -f context=preview -f target_url="$url" -f description="Preview of $BRANCH" > /dev/null
