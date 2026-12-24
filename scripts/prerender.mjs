@@ -9,7 +9,9 @@ import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const client = 'dist/client'
-const origin = 'https://hudcostreets.org'
+// The site's public origin, for `og:url` and `og:image`. Link previews fetch `og:image` from here, so it has to be a host
+// that serves this build: hudcostreets.org only once it moves here from Squarespace.
+const origin = 'https://new.hccs.dev'
 const { paths, render, titleFor } = await import(pathToFileURL('dist/prerender/entry-server.js').href)
 const template = readFileSync(join(client, 'index.html'), 'utf8')
 const defaultDescription = template.match(/<meta name="description" content="([^"]*)"/)[1]
@@ -27,6 +29,7 @@ function fill(path, body, page = {}) {
     `<meta property="og:title" content="${attr(title)}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${origin}${path}" />`,
+    `<meta property="og:image" content="${origin}/og.jpg" />`,
     `<meta property="og:type" content="website" />`,
   ].join('\n    ')
   // Replacer functions, so a `$&` or `$'` in page text is inserted as is.
